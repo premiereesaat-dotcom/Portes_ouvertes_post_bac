@@ -12,6 +12,7 @@
   --art:#ff4f6d; --art-soft:#ffe1e6;
   --uni:#2f6bff; --uni-soft:#dde7ff;
   --autre:#12a37f; --autre-soft:#d4f5ea;
+  --spec:#8b5cf6; --spec-soft:#ede5ff;
   --sun:#ffc531; --violet:#8b5cf6;
   --radius:22px;
 }
@@ -57,6 +58,7 @@ a{color:inherit}
 .chip[data-cat="art"].on{background:var(--art);border-color:var(--art)}
 .chip[data-cat="uni"].on{background:var(--uni);border-color:var(--uni)}
 .chip[data-cat="autre"].on{background:var(--autre);border-color:var(--autre)}
+.chip[data-cat="spec"].on{background:var(--spec);border-color:var(--spec)}
 .chip[data-fav].on{background:var(--sun);border-color:var(--sun);color:var(--ink)}
 .sep{width:1px;height:28px;background:#ddd2c0;margin:0 4px}
 .search{flex:1;min-width:200px;position:relative}
@@ -85,6 +87,7 @@ main{max-width:1180px;margin:0 auto;padding:30px 24px 60px}
 .card[data-cat="art"]{--c:var(--art);--s:var(--art-soft)}
 .card[data-cat="uni"]{--c:var(--uni);--s:var(--uni-soft)}
 .card[data-cat="autre"]{--c:var(--autre);--s:var(--autre-soft)}
+.card[data-cat="spec"]{--c:var(--spec);--s:var(--spec-soft)}
 .card .top{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding-right:36px}
 .badge{font:700 .72rem "DM Sans",system-ui,sans-serif;text-transform:uppercase;letter-spacing:.06em;padding:4px 10px;border-radius:99px;background:var(--s);color:var(--c)}
 .badge.zone{background:#f3eee6;color:var(--muted)}
@@ -122,6 +125,7 @@ main{max-width:1180px;margin:0 auto;padding:30px 24px 60px}
 .ev[data-cat="art"]{--c:var(--art);--s:var(--art-soft)}
 .ev[data-cat="uni"]{--c:var(--uni);--s:var(--uni-soft)}
 .ev[data-cat="autre"]{--c:var(--autre);--s:var(--autre-soft)}
+.ev[data-cat="spec"]{--c:var(--spec);--s:var(--spec-soft)}
 .ev .d{text-align:center;background:var(--s);border-radius:12px;padding:6px 0;color:var(--c)}
 .ev .d b{display:block;font:800 1.8rem/1 "Bricolage Grotesque",system-ui,sans-serif}
 .ev .d small{font:700 .72rem "DM Sans",system-ui,sans-serif;text-transform:uppercase}
@@ -133,7 +137,8 @@ main{max-width:1180px;margin:0 auto;padding:30px 24px 60px}
 /* ---------- CONSEILS ---------- */
 .tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:10px}
 .tip{border-radius:var(--radius);padding:22px;color:#fff;position:relative;overflow:hidden}
-.tip:nth-child(1){background:var(--art)}.tip:nth-child(2){background:var(--violet)}.tip:nth-child(3){background:var(--uni)}.tip:nth-child(4){background:var(--autre)}
+.tip:nth-child(1){background:var(--art)}.tip:nth-child(2){background:var(--violet)}.tip:nth-child(3){background:var(--uni)}.tip:nth-child(4){background:var(--autre)}.tip:nth-child(5){background:linear-gradient(135deg,var(--spec),var(--art))}
+.tip a{color:#fff;font-weight:700}
 .tip h4{font:800 1.15rem "Bricolage Grotesque",system-ui,sans-serif;margin-bottom:6px}
 .tip p{font-size:.92rem;opacity:.95}
 .tip::after{content:"";position:absolute;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.15);right:-30px;bottom:-40px;transition:transform .4s}
@@ -163,7 +168,7 @@ footer{text-align:center;padding:30px 24px 50px;color:var(--muted);font-size:.85
   <div class="hero-inner">
     <span class="tag">ESAAT · 1<sup>re</sup> STD2A · Orientation post-bac</span>
     <h1><span>Portes</span> <span>ouvertes</span> <span>2027 ✦</span></h1>
-    <p class="lead">Écoles d'art, universités, BUT, prépa, architecture : toutes les dates pour aller voir sur place, rencontrer les étudiants et montrer son book.</p>
+    <p class="lead">Écoles d'art, universités, BUT, prépa, architecture, métiers du spectacle : toutes les dates pour aller voir sur place, rencontrer les étudiants et montrer son book.</p>
     <div class="next" id="next"></div>
   </div>
   <svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none"><path d="M0,30 C240,70 480,0 720,25 C960,50 1200,5 1440,30 L1440,60 L0,60 Z" fill="#fffaf2"/></svg>
@@ -176,6 +181,7 @@ footer{text-align:center;padding:30px 24px 50px;color:var(--muted);font-size:.85
       <button class="chip" data-cat="art">🎨 Écoles d'art</button>
       <button class="chip" data-cat="uni">🎓 Universités</button>
       <button class="chip" data-cat="autre">🧭 BUT · Prépa · Archi</button>
+      <button class="chip" data-cat="spec">🎭 Spectacle</button>
     </div>
     <span class="sep"></span>
     <div class="chips" id="zones">
@@ -204,6 +210,7 @@ footer{text-align:center;padding:30px 24px 50px;color:var(--muted);font-size:.85
     <div class="tip"><h4>Le budget des concours</h4><p>Chaque école organise son propre concours, avec des frais d'inscription (en général 35 € à 60 € par école, gratuits ou réduits pour les boursiers). Mieux vaut cibler 3 à 5 écoles en parallèle des vœux DN MADE sur Parcoursup.</p></div>
     <div class="tip"><h4>Université : le dossier d'abord</h4><p>Contrairement aux DN MADE (book demandé dès la candidature), la plupart des licences publiques regardent d'abord les notes (français, philo, spécialités artistiques) et le projet de formation motivé : il faut expliquer pourquoi on choisit une voie plus théorique et réflexive.</p></div>
     <div class="tip"><h4>D'autres licences possibles</h4><p>Avec un bon niveau rédactionnel : Licence Histoire de l'art et archéologie (Lille, Paris…) ou Licence Information-Communication (métiers de la culture ou médias).</p></div>
+    <div class="tip"><h4>Spectacle : pas de DN MADE dans la région</h4><p>Aucun DN MADE mention Spectacle (costume, décor, régie lumière ou son) n'existe en Hauts-de-France : il faut viser Paris, Lyon, Nancy, Besançon, Marseille… Les grandes écoles (ENSATT, TNS) se tentent souvent après un premier diplôme. <a href="https://www.onisep.fr/ressources/univers-formation/formations/post-bac/dn-made-mention-spectacle" target="_blank" rel="noopener">Liste complète ONISEP ↗</a></p></div>
   </div>
 </main>
 
@@ -259,6 +266,11 @@ const DATA = [
  desc:"DNSAP (grade de Master, 5 ans). Orientation exclusivement tournée vers les arts plastiques et la pratique d'artiste (pas de design appliqué).",
  jpo:"Généralement fin janvier",tbc:"fin janv.",
  links:[["Site de l'école","https://www.beauxartsparis.fr"]]},
+{cat:"spec",zone:"national",type:"Marionnette",name:"ESNAM — École nationale supérieure des arts de la marionnette",place:"Charleville-Mézières",
+ desc:"Seule école en France entièrement consacrée à la formation des acteurs-marionnettistes, sous tutelle du ministère de la Culture. Cursus de 3 ans : DNSPC « Acteur-marionnettiste » + Licence Arts du spectacle. Scolarité gratuite. Construction, arts plastiques, jeu, manipulation.",
+ jpo:"Généralement en mars, pour la Journée mondiale de la marionnette (la dernière a eu lieu le 21 mars 2026)",tbc:"mars",
+ extra:"⚠️ Recrutement tous les 3 ans seulement, entre 18 et 26 ans. Concours 2027 (promotion 2027-2030) : candidature en ligne du 4 janvier au 1er février 2027, épreuves du 15 au 21 avril 2027. Pour des élèves de 1re, le concours suivant aurait lieu vers 2030 : une prépa ou une première formation en art ou en théâtre est une bonne étape avant.",
+ links:[["Site de l'école","https://marionnette.com"],["Le concours","https://marionnette.com/en/esnam-formations/integrer-lecole/"]]},
 
 /* ===== UNIVERSITÉS — HAUTS-DE-FRANCE ===== */
 {cat:"uni",zone:"region",name:"Université de Lille",place:"Site de Tourcoing (arts plastiques)",
@@ -312,6 +324,60 @@ const DATA = [
  dates:[["2027-01-30",""]],
  links:[["Site de l'université","https://www.univ-gustave-eiffel.fr"]]},
 
+/* ===== MÉTIERS DU SPECTACLE ===== */
+{cat:"spec",zone:"region",type:"BTS · Son",name:"Lycée Jean Rostand — BTS Métiers de l'audiovisuel, option son",place:"Roubaix",
+ desc:"BTS en 2 ans : prise de son, enregistrement, mixage, sonorisation (télé, radio, spectacle). Débouchés : opérateur son, mixeur, sonorisateur, régisseur son.",
+ jpo:"Date non publiée",tbc:"?",
+ extra:"⚠️ Recrutement surtout de profils scientifiques (bac général, STI2D, STL) : accessible en STD2A mais rare, il faut un bon niveau en physique et une vraie culture musicale.",
+ links:[["Fiche Parcoursup","https://dossier.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=6816"],["Fiche ONISEP","https://www.onisep.fr/ressources/structures-enseignement/hauts-de-france/nord/lycee-jean-rostand/bts-metiers-de-l-audiovisuel-option-metiers-du-son"]]},
+{cat:"spec",zone:"region",type:"BTS · Son",name:"Lycée Henri Martin — BTS Métiers de l'audiovisuel, option son",place:"Saint-Quentin (Aisne)",
+ desc:"Même BTS que Roubaix, second établissement public de la région.",
+ jpo:"Date non publiée",tbc:"?",extra:"Mêmes attendus : profil plutôt scientifique.",
+ links:[["Les BTS son en France (ONISEP)","https://www.onisep.fr/ressources/univers-formation/formations/post-bac/bts-metiers-de-l-audiovisuel-option-metiers-du-son"]]},
+{cat:"spec",zone:"national",type:"DN MADE Spectacle",name:"Lycée Paul Poiret",place:"Paris 11e",
+ desc:"DN MADE mention Spectacle, 3 spécialités : costumes pour le spectacle vivant, mise en lumière pour le spectacle et l'événement, sonorisation et création sonore.",
+ jpo:"Date non publiée",tbc:"?",extra:"Poursuites possibles : ENSATT, TNS, ENSAD, DSAA…",
+ links:[["Fiche Parcoursup","https://dossier.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=21761"]]},
+{cat:"spec",zone:"national",type:"DN MADE Spectacle",name:"Lycée La Source",place:"Nogent-sur-Marne",
+ desc:"DN MADE mention Spectacle, spécialité concepteur / réalisateur de costumes. Lycée des métiers des arts du spectacle et de la création textile.",
+ jpo:"Date non publiée",tbc:"?",
+ links:[["Site du lycée","https://lasource-nogent.fr/dn-made-mention-spectacle/"]]},
+{cat:"spec",zone:"national",type:"DN MADE Spectacle",name:"Lycée Jules Verne",place:"Sartrouville",
+ desc:"DN MADE mention Spectacle, parcours costume / accessoires de costume, dans un lycée des métiers d'art et du spectacle.",
+ jpo:"Date non publiée",tbc:"?",
+ links:[["Site du lycée","http://lyc-verne-sartrouville.ac-versailles.fr/"]]},
+{cat:"spec",zone:"national",type:"DN MADE Spectacle",name:"La Martinière Diderot",place:"Lyon",
+ desc:"DN MADE mention Spectacle, spécialité costume : formes, couleurs, matériaux, exploration et réalisation.",
+ jpo:"Date non publiée",tbc:"?",
+ links:[["Liste ONISEP","https://www.onisep.fr/ressources/univers-formation/formations/post-bac/dn-made-mention-spectacle"]]},
+{cat:"spec",zone:"national",type:"DN MADE Spectacle · Décor",name:"ENSAAMA — Sculpture appliquée à l'espace scénique",place:"Paris",
+ desc:"DN MADE mention Spectacle orienté décor : sculpture et volume pour la scène.",
+ jpo:"Avec les écoles d'arts appliqués de Paris : vendredi 29 et samedi 30 janvier 2027",
+ dates:[["2027-01-29",""],["2027-01-30",""]],
+ links:[["Site de l'école","https://www.ensaama.net"]]},
+{cat:"spec",zone:"national",type:"DN MADE Spectacle · Régie",name:"Lycée Claude Daunot",place:"Nancy · privé",
+ desc:"DN MADE mention Spectacle, trois parcours de régie : lumière, son, vidéo.",
+ jpo:"Date non publiée",tbc:"?",extra:"Scolarité payante (2 240 € par an en 2026), gratuite en apprentissage. Un bon niveau en sciences est attendu.",
+ links:[["Fiche Parcoursup (lumière)","https://dossier.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=24211"]]},
+{cat:"spec",zone:"national",type:"DN MADE Spectacle · Régie",name:"Lycée Louis Pasteur",place:"Besançon",
+ desc:"DN MADE mention Spectacle : régisseurs spécialisés en son ou en lumière.",
+ jpo:"Date non publiée",tbc:"?",
+ links:[["Liste ONISEP","https://www.onisep.fr/ressources/univers-formation/formations/post-bac/dn-made-mention-spectacle"]]},
+{cat:"spec",zone:"national",type:"DN MADE Spectacle · Régie",name:"Lycée Blaise Pascal",place:"Marseille",
+ desc:"DN MADE mention Spectacle : régie lumière ou régie son pour le spectacle vivant.",
+ jpo:"Date non publiée",tbc:"?",
+ links:[["Liste ONISEP","https://www.onisep.fr/ressources/univers-formation/formations/post-bac/dn-made-mention-spectacle"]]},
+{cat:"spec",zone:"national",type:"Grande école",name:"ENSATT — Arts et techniques du théâtre",place:"Lyon",
+ desc:"École nationale publique : conception costume, atelier costume, conception lumière, conception son, scénographie, direction technique (et jeu, mise en scène, écriture…). Toutes les équipes travaillent ensemble sur des spectacles.",
+ jpo:"Généralement mi-décembre (la dernière a eu lieu le 13 décembre 2025)",tbc:"mi-déc.",
+ extra:"⚠️ Les parcours techniques et de conception se passent sur concours, après un bac+2 (un DN MADE ou un BTS par exemple). Seul le parcours jeu est accessible juste après le bac.",
+ links:[["Site de l'école","https://www.ensatt.fr"]]},
+{cat:"spec",zone:"national",type:"Grande école",name:"École du TNS — Théâtre national de Strasbourg",place:"Strasbourg",
+ desc:"École supérieure d'art dramatique : sections régie-création (lumière, son, plateau, vidéo) et scénographie-costumes, en 3 ans, au cœur d'un théâtre national.",
+ jpo:"Pas de date de portes ouvertes trouvée",tbc:"?",
+ extra:"⚠️ Concours après le bac, entre 18 et 28 ans, mais pas tous les ans (le dernier a eu lieu en 2025) : surveiller le calendrier sur le site.",
+ links:[["Site de l'école","https://ecole.tns.fr"]]},
+
 /* ===== AUTRES FORMATIONS ===== */
 {cat:"autre",zone:"region",type:"BUT MMI",name:"IUT de Lille — site de Tourcoing",place:"Tourcoing · pôle art et design de la métropole",
  desc:"BUT Métiers du multimédia et de l'internet : très prisé des STD2A pour le webdesign, le design UX/UI ou la communication digitale. Environnement technologique et créatif proche du design interactif. Parcoursup : dossier, goût pour le numérique, culture visuelle.",
@@ -335,7 +401,7 @@ const DATA = [
  links:[["Site de l'école","https://www.lille.archi.fr"]]}
 ];
 
-const CAT = {art:{label:"École d'art",title:"Écoles d'art",color:"var(--art)"},uni:{label:"Université",title:"Universités",color:"var(--uni)"},autre:{label:"BUT · Prépa · Archi",title:"BUT MMI, CPES-CAAP, architecture",color:"var(--autre)"}};
+const CAT = {art:{label:"École d'art",title:"Écoles d'art",color:"var(--art)"},uni:{label:"Université",title:"Universités",color:"var(--uni)"},autre:{label:"BUT · Prépa · Archi",title:"BUT MMI, CPES-CAAP, architecture",color:"var(--autre)"},spec:{label:"Spectacle",title:"Métiers du spectacle : décor, costume, lumière, son, marionnette",color:"var(--spec)"}};
 const MOIS = ["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"];
 const MOIS_C = ["janv","févr","mars","avr","mai","juin","juil","août","sept","oct","nov","déc"];
 const JOURS = ["dim.","lun.","mar.","mer.","jeu.","ven.","sam."];
@@ -414,7 +480,7 @@ function card(d){
 
 function renderCards(list){
   let html="";
-  for(const c of ["art","uni","autre"]){
+  for(const c of ["art","uni","autre","spec"]){
     const inCat = list.filter(d=>d.cat===c); if(!inCat.length) continue;
     html += `<h2 class="section-title"><span class="dot" style="background:${CAT[c].color}"></span>${CAT[c].title}<small>${inCat.length} établissement${inCat.length>1?"s":""}</small></h2>`;
     for(const z of ["region","national"]){
