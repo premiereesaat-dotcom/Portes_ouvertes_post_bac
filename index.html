@@ -137,7 +137,7 @@ main{max-width:1180px;margin:0 auto;padding:30px 24px 60px}
 /* ---------- CONSEILS ---------- */
 .tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:10px}
 .tip{border-radius:var(--radius);padding:22px;color:#fff;position:relative;overflow:hidden}
-.tip:nth-child(1){background:var(--art)}.tip:nth-child(2){background:var(--violet)}.tip:nth-child(3){background:var(--uni)}.tip:nth-child(4){background:var(--autre)}.tip:nth-child(5){background:linear-gradient(135deg,var(--spec),var(--art))}
+.tip:nth-child(1){background:var(--art)}.tip:nth-child(2){background:var(--violet)}.tip:nth-child(3){background:var(--uni)}.tip:nth-child(4){background:var(--autre)}.tip:nth-child(5){background:var(--ink)}.tip:nth-child(6){background:linear-gradient(135deg,var(--spec),var(--art))}
 .tip a{color:#fff;font-weight:700}
 .tip h4{font:800 1.15rem "Bricolage Grotesque",system-ui,sans-serif;margin-bottom:6px}
 .tip p{font-size:.92rem;opacity:.95}
@@ -210,11 +210,12 @@ footer{text-align:center;padding:30px 24px 50px;color:var(--muted);font-size:.85
     <div class="tip"><h4>Le budget des concours</h4><p>Chaque école organise son propre concours, avec des frais d'inscription (en général 35 € à 60 € par école, gratuits ou réduits pour les boursiers). Mieux vaut cibler 3 à 5 écoles en parallèle des vœux DN MADE sur Parcoursup.</p></div>
     <div class="tip"><h4>Université : le dossier d'abord</h4><p>Contrairement aux DN MADE (book demandé dès la candidature), la plupart des licences publiques regardent d'abord les notes (français, philo, spécialités artistiques) et le projet de formation motivé : il faut expliquer pourquoi on choisit une voie plus théorique et réflexive.</p></div>
     <div class="tip"><h4>D'autres licences possibles</h4><p>Avec un bon niveau rédactionnel : Licence Histoire de l'art et archéologie (Lille, Paris…) ou Licence Information-Communication (métiers de la culture ou médias).</p></div>
+    <div class="tip"><h4>ÉSAD Valenciennes : école fermée</h4><p>L'École supérieure d'art et de design de Valenciennes a fermé définitivement ses portes le 27 juin 2025. Dans la région, les écoles d'art publiques sont désormais l'ESÄ (Dunkerque-Tourcoing), l'ÉSAD Amiens et l'Ésac Cambrai.</p></div>
     <div class="tip"><h4>Spectacle : pas de DN MADE dans la région</h4><p>Aucun DN MADE mention Spectacle (costume, décor, régie lumière ou son) n'existe en Hauts-de-France : il faut viser Paris, Lyon, Nancy, Besançon, Marseille… Les grandes écoles (ENSATT, TNS) se tentent souvent après un premier diplôme. <a href="https://www.onisep.fr/ressources/univers-formation/formations/post-bac/dn-made-mention-spectacle" target="_blank" rel="noopener">Liste complète ONISEP ↗</a></p></div>
   </div>
 </main>
 
-<footer>Informations reprises des documents d'orientation de l'ESAAT. Les dates « à confirmer » sont à vérifier sur le site de chaque établissement.<br>Le ★ enregistre tes favoris sur cet ordinateur.</footer>
+<footer>Informations reprises des documents d'orientation de l'ESAAT. Les dates « à confirmer » sont à vérifier sur le site de chaque établissement. Dernière vérification des dates : 11 décembre 2026.<br>Le ★ enregistre tes favoris sur cet ordinateur.</footer>
 <button class="totop" id="totop" aria-label="Revenir en haut">↑</button>
 
 <script>
@@ -222,27 +223,23 @@ const DATA = [
 /* ===== ÉCOLES D'ART — HAUTS-DE-FRANCE ===== */
 {cat:"art",zone:"region",name:"ESÄ — École supérieure d'art",place:"Dunkerque & Tourcoing (2 sites)",
  desc:"DNA / DNSEP option Art : art contemporain, pratiques d'atelier, sciences et nature à Tourcoing ; espaces et création à Dunkerque.",
- jpo:"Tourcoing : ven. 5 février 2027 (samedi 6 à confirmer) · Dunkerque : ven. 5 et sam. 6 février 2027",
- dates:[["2027-02-05","Tourcoing"],["2027-02-05","Dunkerque"],["2027-02-06","Dunkerque"]],
+ jpo:"Vendredi 5 et samedi 6 février 2027, de 10 h à 18 h (dates confirmées par l'école)",
+ dates:[["2027-02-05","Tourcoing & Dunkerque, 10 h – 18 h"],["2027-02-06","Tourcoing & Dunkerque, 10 h – 18 h"]],
  links:[["Site de l'école","https://www.esa-n.info"]]},
-{cat:"art",zone:"region",name:"ÉSAD Valenciennes",place:"Valenciennes",
- desc:"DNA / DNSEP options Art ou Design (design d'espace, design d'objet, scénographie).",
- jpo:"Généralement début février",tbc:"début fév.",
- links:[["Site de l'école","https://www.esad-valenciennes.fr"]]},
 {cat:"art",zone:"region",name:"ÉSAD Amiens",place:"Amiens",
  desc:"DNA / DNSEP options Design graphique ou Images animées (3D, cinéma d'animation — cursus très réputé).",
- jpo:"Généralement fin janvier",tbc:"fin janv.",
+ jpo:"Pas encore confirmée : l'accueil du site de l'école semble annoncer les 12 et 13 février 2027 (en 2026 : 30 et 31 janvier)",tbc:"12-13 fév. ?",
  links:[["Site de l'école","https://www.esad-amiens.design"]]},
 {cat:"art",zone:"region",name:"Ésac Cambrai",place:"Cambrai",
  desc:"DNA / DNSEP option Communication : design graphique, édition, identité visuelle, création numérique.",
- jpo:"Vendredi 22 et samedi 23 janvier 2027",
- dates:[["2027-01-22",""],["2027-01-23",""]],
+ jpo:"Vendredi 22 et samedi 23 janvier 2027, de 14 h à 17 h",
+ dates:[["2027-01-22","14 h – 17 h"],["2027-01-23","14 h – 17 h"]],
  links:[["Site de l'école","https://www.esac-cambrai.net"]]},
 
 /* ===== ÉCOLES D'ART — NATIONAL ===== */
 {cat:"art",zone:"national",name:"Écoles supérieures d'arts appliqués de Paris",place:"Paris · Boulle, Duperré, Estienne, ENSAAMA",
  desc:"DN MADE (3 ans) puis DSAA (2 ans) dans des pôles d'excellence : espace / métiers d'art (Boulle), mode / textile (Duperré), graphisme / livre (Estienne), objet / matériaux (ENSAAMA).",
- jpo:"Vendredi 29 et samedi 30 janvier 2027",extra:"Sur inscription préalable pour la plupart.",
+ jpo:"Vendredi 29 et samedi 30 janvier 2027 (de 9 h à 17 h à Boulle et à Estienne, dernière entrée à 16 h à Boulle)",extra:"Sur inscription préalable pour la plupart.",
  dates:[["2027-01-29",""],["2027-01-30",""]],
  links:[["Boulle","https://www.ecole-boulle.org"],["Duperré","https://www.duperre.org"],["Estienne","https://www.ecole-estienne.paris"],["ENSAAMA","https://www.ensaama.net"]]},
 {cat:"art",zone:"national",name:"École des Arts Décoratifs — PSL (ENSAD)",place:"Paris",
@@ -252,23 +249,25 @@ const DATA = [
  links:[["Site de l'école","https://www.ensad.fr"]]},
 {cat:"art",zone:"national",name:"ENSCI — Les Ateliers",place:"Paris",
  desc:"Diplôme de Créateur industriel (grade de Master, 5 ans) et Designer textile. Seule école nationale dédiée uniquement au design industriel et d'innovation.",
- jpo:"Généralement fin janvier",tbc:"fin janv.",extra:"Inscription sur ensci.com.",
+ jpo:"Vendredi 29 et samedi 30 janvier 2027",extra:"Les journées portes ouvertes préparent bien au concours : l'école le recommande.",
+ dates:[["2027-01-29",""],["2027-01-30",""]],
  links:[["Site de l'école","https://www.ensci.com"]]},
 {cat:"art",zone:"national",name:"HEAR — Haute école des arts du Rhin",place:"Strasbourg & Mulhouse",
  desc:"DNA / DNSEP très complets : Art, Design (objet, textile à Mulhouse, scénographie) et Communication (illustration, didactique visuelle, graphisme).",
- jpo:"Généralement début février",tbc:"début fév.",
+ jpo:"Date 2027 « à venir » selon l'école (en 2026 : 6 et 7 février)",tbc:"début fév. ?",
  links:[["Site de l'école","https://www.hear.fr"]]},
 {cat:"art",zone:"national",name:"ENSBA Lyon — Beaux-Arts de Lyon",place:"Lyon",
  desc:"DNA / DNSEP options Art, Design (espace, graphique, textile) et Médias.",
- jpo:"Généralement fin janvier",tbc:"fin janv.",
+ jpo:"Vendredi 29 et samedi 30 janvier 2027 (horaires auprès du secrétariat)",
+ dates:[["2027-01-29",""],["2027-01-30",""]],
  links:[["Site de l'école","https://www.ensba-lyon.fr"]]},
 {cat:"art",zone:"national",name:"Beaux-Arts de Paris",place:"Paris",
  desc:"DNSAP (grade de Master, 5 ans). Orientation exclusivement tournée vers les arts plastiques et la pratique d'artiste (pas de design appliqué).",
- jpo:"Généralement fin janvier",tbc:"fin janv.",
+ jpo:"Pas encore annoncée",tbc:"?",
  links:[["Site de l'école","https://www.beauxartsparis.fr"]]},
 {cat:"spec",zone:"national",type:"Marionnette",name:"ESNAM — École nationale supérieure des arts de la marionnette",place:"Charleville-Mézières",
  desc:"Seule école en France entièrement consacrée à la formation des acteurs-marionnettistes, sous tutelle du ministère de la Culture. Cursus de 3 ans : DNSPC « Acteur-marionnettiste » + Licence Arts du spectacle. Scolarité gratuite. Construction, arts plastiques, jeu, manipulation.",
- jpo:"Généralement en mars, pour la Journée mondiale de la marionnette (la dernière a eu lieu le 21 mars 2026)",tbc:"mars",
+ jpo:"Généralement le 3e samedi de mars, pour la Journée mondiale de la marionnette : probablement le samedi 20 mars 2027, pas encore confirmé",tbc:"20 mars ?",
  extra:"⚠️ Recrutement tous les 3 ans seulement, entre 18 et 26 ans. Concours 2027 (promotion 2027-2030) : candidature en ligne du 4 janvier au 1er février 2027, épreuves du 15 au 21 avril 2027. Pour des élèves de 1re, le concours suivant aurait lieu vers 2030 : une prépa ou une première formation en art ou en théâtre est une bonne étape avant.",
  links:[["Site de l'école","https://marionnette.com"],["Le concours","https://marionnette.com/en/esnam-formations/integrer-lecole/"]]},
 
@@ -302,7 +301,8 @@ const DATA = [
  links:[["Site de l'université","https://www.univ-tlse2.fr"]]},
 {cat:"uni",zone:"national",name:"Université de Strasbourg",place:"Strasbourg",
  desc:"Licence Arts — Parcours Design graphique et numérique (100 places) ou Arts plastiques (100 places).",
- jpo:"Généralement fin janvier / début février",tbc:"fin janv.",
+ jpo:"Samedi 13 février 2027, de 9 h à 17 h",extra:"Avant cela, salon des Journées des universités au Parc des expositions de Strasbourg, jeudi 4 et vendredi 5 février 2027.",
+ dates:[["2027-02-13","9 h – 17 h"]],
  links:[["Site de l'université","https://www.unistra.fr"]]},
 {cat:"uni",zone:"national",name:"Université Paris 1 Panthéon-Sorbonne",place:"Paris · École des Arts de la Sorbonne",
  desc:"Licence Arts plastiques : tronc commun en L1-L2, puis orientation sélective en L3 vers le parcours Design, arts, médias.",
@@ -311,7 +311,8 @@ const DATA = [
  links:[["Site de l'université","https://www.pantheonsorbonne.fr"]]},
 {cat:"uni",zone:"national",name:"Université Bordeaux Montaigne",place:"Bordeaux",
  desc:"Licence Arts — Parcours Design (38 places, sélectif) ou Arts plastiques.",
- jpo:"Généralement fin janvier",tbc:"fin janv.",
+ jpo:"Vendredi 29 et samedi 30 janvier 2027",
+ dates:[["2027-01-29",""],["2027-01-30",""]],
  links:[["Site de l'université","https://www.u-bordeaux-montaigne.fr"]]},
 {cat:"uni",zone:"national",name:"Nîmes Université",place:"Nîmes",
  desc:"Licence Arts — Parcours Design (180 places), très réputée pour son approche en design social et d'innovation.",
@@ -327,28 +328,29 @@ const DATA = [
 /* ===== MÉTIERS DU SPECTACLE ===== */
 {cat:"spec",zone:"region",type:"BTS · Son",name:"Lycée Jean Rostand — BTS Métiers de l'audiovisuel, option son",place:"Roubaix",
  desc:"BTS en 2 ans : prise de son, enregistrement, mixage, sonorisation (télé, radio, spectacle). Débouchés : opérateur son, mixeur, sonorisateur, régisseur son.",
- jpo:"Date non publiée",tbc:"?",
+ jpo:"Date 2027 non publiée (les JPO post-bac ont lieu en général un samedi de fin janvier)",tbc:"fin janv. ?",
  extra:"⚠️ Recrutement surtout de profils scientifiques (bac général, STI2D, STL) : accessible en STD2A mais rare, il faut un bon niveau en physique et une vraie culture musicale.",
  links:[["Fiche Parcoursup","https://dossier.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=6816"],["Fiche ONISEP","https://www.onisep.fr/ressources/structures-enseignement/hauts-de-france/nord/lycee-jean-rostand/bts-metiers-de-l-audiovisuel-option-metiers-du-son"]]},
 {cat:"spec",zone:"region",type:"BTS · Son",name:"Lycée Henri Martin — BTS Métiers de l'audiovisuel, option son",place:"Saint-Quentin (Aisne)",
  desc:"Même BTS que Roubaix, second établissement public de la région.",
- jpo:"Date non publiée",tbc:"?",extra:"Mêmes attendus : profil plutôt scientifique.",
+ jpo:"Date 2027 non publiée (en 2025 : samedi 1er mars)",tbc:"?",extra:"Mêmes attendus : profil plutôt scientifique.",
  links:[["Les BTS son en France (ONISEP)","https://www.onisep.fr/ressources/univers-formation/formations/post-bac/bts-metiers-de-l-audiovisuel-option-metiers-du-son"]]},
 {cat:"spec",zone:"national",type:"DN MADE Spectacle",name:"Lycée Paul Poiret",place:"Paris 11e",
  desc:"DN MADE mention Spectacle, 3 spécialités : costumes pour le spectacle vivant, mise en lumière pour le spectacle et l'événement, sonorisation et création sonore.",
- jpo:"Date non publiée",tbc:"?",extra:"Poursuites possibles : ENSATT, TNS, ENSAD, DSAA…",
+ jpo:"Date « à définir entre fin janvier et mi-mars 2027 »",tbc:"fév.-mars ?",extra:"Poursuites possibles : ENSATT, TNS, ENSAD, DSAA…",
  links:[["Fiche Parcoursup","https://dossier.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=21761"]]},
 {cat:"spec",zone:"national",type:"DN MADE Spectacle",name:"Lycée La Source",place:"Nogent-sur-Marne",
  desc:"DN MADE mention Spectacle, spécialité concepteur / réalisateur de costumes. Lycée des métiers des arts du spectacle et de la création textile.",
- jpo:"Date non publiée",tbc:"?",
+ jpo:"Date 2027 non publiée (en général un vendredi et un samedi, entre mi-février et début mars)",tbc:"fév.-mars ?",
  links:[["Site du lycée","https://lasource-nogent.fr/dn-made-mention-spectacle/"]]},
 {cat:"spec",zone:"national",type:"DN MADE Spectacle",name:"Lycée Jules Verne",place:"Sartrouville",
  desc:"DN MADE mention Spectacle, parcours costume / accessoires de costume, dans un lycée des métiers d'art et du spectacle.",
- jpo:"Date non publiée",tbc:"?",
+ jpo:"Date 2027 non publiée (en 2026 : samedi 14 février, de 9 h à 16 h)",tbc:"mi-fév. ?",
  links:[["Site du lycée","http://lyc-verne-sartrouville.ac-versailles.fr/"]]},
 {cat:"spec",zone:"national",type:"DN MADE Spectacle",name:"La Martinière Diderot",place:"Lyon",
  desc:"DN MADE mention Spectacle, spécialité costume : formes, couleurs, matériaux, exploration et réalisation.",
- jpo:"Date non publiée",tbc:"?",
+ jpo:"Vendredi 5 et samedi 6 février 2027 (programme à demander au lycée)",
+ dates:[["2027-02-05",""],["2027-02-06",""]],
  links:[["Liste ONISEP","https://www.onisep.fr/ressources/univers-formation/formations/post-bac/dn-made-mention-spectacle"]]},
 {cat:"spec",zone:"national",type:"DN MADE Spectacle · Décor",name:"ENSAAMA — Sculpture appliquée à l'espace scénique",place:"Paris",
  desc:"DN MADE mention Spectacle orienté décor : sculpture et volume pour la scène.",
@@ -361,16 +363,18 @@ const DATA = [
  links:[["Fiche Parcoursup (lumière)","https://dossier.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=24211"]]},
 {cat:"spec",zone:"national",type:"DN MADE Spectacle · Régie",name:"Lycée Louis Pasteur",place:"Besançon",
  desc:"DN MADE mention Spectacle : régisseurs spécialisés en son ou en lumière.",
- jpo:"Date non publiée",tbc:"?",
+ jpo:"Date 2027 non publiée (en 2026 : samedi 31 janvier, le matin)",tbc:"fin janv. ?",
  links:[["Liste ONISEP","https://www.onisep.fr/ressources/univers-formation/formations/post-bac/dn-made-mention-spectacle"]]},
 {cat:"spec",zone:"national",type:"DN MADE Spectacle · Régie",name:"Lycée Blaise Pascal",place:"Marseille",
  desc:"DN MADE mention Spectacle : régie lumière ou régie son pour le spectacle vivant.",
- jpo:"Date non publiée",tbc:"?",
+ jpo:"Samedi 30 janvier 2027, de 9 h à 13 h",
+ dates:[["2027-01-30","9 h – 13 h"]],
  links:[["Liste ONISEP","https://www.onisep.fr/ressources/univers-formation/formations/post-bac/dn-made-mention-spectacle"]]},
 {cat:"spec",zone:"national",type:"Grande école",name:"ENSATT — Arts et techniques du théâtre",place:"Lyon",
  desc:"École nationale publique : conception costume, atelier costume, conception lumière, conception son, scénographie, direction technique (et jeu, mise en scène, écriture…). Toutes les équipes travaillent ensemble sur des spectacles.",
- jpo:"Généralement mi-décembre (la dernière a eu lieu le 13 décembre 2025)",tbc:"mi-déc.",
- extra:"⚠️ Les parcours techniques et de conception se passent sur concours, après un bac+2 (un DN MADE ou un BTS par exemple). Seul le parcours jeu est accessible juste après le bac.",
+ jpo:"Samedi 12 décembre 2026, de 10 h à 17 h",
+ dates:[["2026-12-12","10 h – 17 h"]],
+ extra:"⚠️ Les parcours techniques et de conception se passent sur concours, après un bac+2 (un DN MADE ou un BTS par exemple). Seul le parcours jeu est accessible juste après le bac. Inscriptions aux concours des formations techniques et de conception : du 5 au 27 janvier 2027.",
  links:[["Site de l'école","https://www.ensatt.fr"]]},
 {cat:"spec",zone:"national",type:"Grande école",name:"École du TNS — Théâtre national de Strasbourg",place:"Strasbourg",
  desc:"École supérieure d'art dramatique : sections régie-création (lumière, son, plateau, vidéo) et scénographie-costumes, en 3 ans, au cœur d'un théâtre national.",
