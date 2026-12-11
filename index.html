@@ -46,6 +46,13 @@ a{color:inherit}
 .next{margin-top:26px;display:inline-flex;align-items:center;gap:16px;background:#fff;color:var(--ink);border-radius:18px;padding:14px 20px;box-shadow:0 12px 30px rgba(27,21,48,.25);animation:pop .8s .4s both}
 .next .count{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-size:2.2rem;font-weight:800;color:var(--art);line-height:1}
 .next small{display:block;color:var(--muted);font-size:.8rem}
+a.next{text-decoration:none;transition:transform .2s,box-shadow .2s}
+a.next:hover{transform:translateY(-4px) rotate(-1deg);box-shadow:0 18px 36px rgba(27,21,48,.32)}
+.next .go-arrow{margin-left:6px;width:38px;height:38px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:800;flex:none;transition:transform .2s}
+a.next:hover .go-arrow{transform:rotate(-45deg);background:var(--art)}
+.next .go-txt{display:block;font-size:.78rem;font-weight:700;color:var(--art);margin-top:2px}
+.tool-link{display:inline-flex;align-items:center;gap:10px;margin:0 0 18px;padding:14px 24px;border-radius:99px;text-decoration:none;color:#fff;font:700 1rem "DM Sans",system-ui,sans-serif;background:linear-gradient(120deg,var(--art),var(--violet),var(--uni));background-size:200% 200%;animation:flow 8s ease infinite;box-shadow:0 10px 24px rgba(139,92,246,.35);transition:transform .2s}
+.tool-link:hover{transform:translateY(-3px) scale(1.03)}
 .wave{position:absolute;bottom:-1px;left:0;width:100%;height:60px;z-index:3}
 
 /* ---------- NAV / FILTRES ---------- */
@@ -169,7 +176,7 @@ footer{text-align:center;padding:30px 24px 50px;color:var(--muted);font-size:.85
     <span class="tag">ESAAT · 1<sup>re</sup> STD2A · Orientation post-bac</span>
     <h1><span>Portes</span> <span>ouvertes</span> <span>2027 ✦</span></h1>
     <p class="lead">Écoles d'art, universités, BUT, prépa, architecture, métiers du spectacle : toutes les dates pour aller voir sur place, rencontrer les étudiants et montrer son book.</p>
-    <div class="next" id="next"></div>
+    <a class="next" id="next" target="_blank" rel="noopener"></a>
   </div>
   <svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none"><path d="M0,30 C240,70 480,0 720,25 C960,50 1200,5 1440,30 L1440,60 L0,60 Z" fill="#fffaf2"/></svg>
 </header>
@@ -215,7 +222,7 @@ footer{text-align:center;padding:30px 24px 50px;color:var(--muted);font-size:.85
   </div>
 </main>
 
-<footer>Informations reprises des documents d'orientation de l'ESAAT. Les dates « à confirmer » sont à vérifier sur le site de chaque établissement. Dernière vérification des dates : 11 décembre 2026.<br>Le ★ enregistre tes favoris sur cet ordinateur.</footer>
+<footer><a class="tool-link" href="https://premiereesaat-dotcom.github.io/Tests_Avenir/" target="_blank" rel="noopener">🧭 Pas encore sûr·e de ta voie ? Fais le test d'auto-orientation ↗</a><br>Informations reprises des documents d'orientation de l'ESAAT. Les dates « à confirmer » sont à vérifier sur le site de chaque établissement. Dernière vérification des dates : 11 décembre 2026.<br>Le ★ enregistre tes favoris sur cet ordinateur.</footer>
 <button class="totop" id="totop" aria-label="Revenir en haut">↑</button>
 
 <script>
@@ -543,7 +550,9 @@ function render(){
   const el=document.getElementById("next");
   if(!all.length){ el.remove(); return; }
   const n=all[0], k=days(n.dt), dt=D(n.dt);
-  el.innerHTML=`<div class="count">${k===0?"Aujourd'hui":"J-"+k}</div><div><small>Prochaine porte ouverte</small><strong>${n.d.name}</strong><small>${JOURS[dt.getDay()]} ${dt.getDate()} ${MOIS[dt.getMonth()]} ${dt.getFullYear()}</small></div>`;
+  const link=(n.d.links.find(x=>x[2])||n.d.links[0])[1];
+  el.href=link; el.title="Ouvrir le site : "+n.d.name;
+  el.innerHTML=`<div class="count">${k===0?"Aujourd'hui":"J-"+k}</div><div><small>Prochaine porte ouverte</small><strong>${n.d.name}</strong><small>${JOURS[dt.getDay()]} ${dt.getDate()} ${MOIS[dt.getMonth()]} ${dt.getFullYear()}</small><span class="go-txt">Voir le site de l'école</span></div><span class="go-arrow">→</span>`;
 })();
 
 /* Événements */
