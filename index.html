@@ -46,7 +46,35 @@ a{color:inherit}
 .next{margin-top:26px;display:inline-flex;align-items:center;gap:16px;background:#fff;color:var(--ink);border-radius:18px;padding:14px 20px;box-shadow:0 12px 30px rgba(27,21,48,.25);animation:pop .8s .4s both}
 .next .count{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-size:2.2rem;font-weight:800;color:var(--art);line-height:1}
 .next small{display:block;color:var(--muted);font-size:.8rem}
-a.next{text-decoration:none;transition:transform .2s,box-shadow .2s}
+.nexts{margin-top:26px;animation:pop .8s .4s both}
+.nexts-title{font:700 .8rem "DM Sans",system-ui,sans-serif;text-transform:uppercase;letter-spacing:.12em;margin-bottom:10px;opacity:.95}
+.nexts-row{display:flex;gap:14px;flex-wrap:wrap}
+.nx{flex:1 1 250px;max-width:340px;display:flex;align-items:center;gap:14px;background:#fff;color:var(--ink);border-radius:18px;padding:14px 16px;text-decoration:none;box-shadow:0 12px 30px rgba(27,21,48,.25);transition:transform .2s,box-shadow .2s}
+.nx:hover{transform:translateY(-4px);box-shadow:0 18px 36px rgba(27,21,48,.32)}
+.nx .when{flex:none;width:58px;text-align:center;border-radius:12px;padding:6px 0;background:var(--s);color:var(--c)}
+.nx .when b{display:block;font:800 1.6rem/1 "Bricolage Grotesque",system-ui,sans-serif}
+.nx .when small{display:block;font:700 .68rem "DM Sans",system-ui,sans-serif;text-transform:uppercase}
+.nx .who{flex:1;min-width:0}
+.nx .who strong{display:block;font-size:.95rem;line-height:1.2}
+.nx .who span{display:block;font-size:.78rem;color:var(--muted)}
+.nx .who em{font-style:normal;font-size:.74rem;font-weight:700;color:var(--c)}
+.nx .pic{flex:none;color:var(--c)}
+.nx .pic .i{width:24px;height:24px}
+.nx[data-cat="art"]{--c:var(--art);--s:var(--art-soft)}.nx[data-cat="uni"]{--c:var(--uni);--s:var(--uni-soft)}
+.nx[data-cat="autre"]{--c:var(--autre);--s:var(--autre-soft)}.nx[data-cat="spec"]{--c:var(--spec);--s:var(--spec-soft)}
+.i{width:1.15em;height:1.15em;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.2em;flex:none}
+.chip .i{margin-right:5px}
+.picto{display:inline-flex;gap:4px;flex:none}
+.picto span{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:var(--s);color:var(--c)}
+.picto span .i{width:22px;height:22px}
+.card .head{display:flex;gap:12px;align-items:center}
+.card .head h3{flex:1}
+.ev h4 .i{color:var(--c);margin-right:6px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;margin:4px 0 6px;padding:12px 16px;border:1.5px dashed #ddd2c0;border-radius:16px;font-size:.84rem;color:var(--muted)}
+.legend b{font-weight:700;color:var(--ink);margin-right:2px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend .i{color:var(--ink);width:18px;height:18px}
+.btn .i{width:1em;height:1em}
 a.next:hover{transform:translateY(-4px) rotate(-1deg);box-shadow:0 18px 36px rgba(27,21,48,.32)}
 .next .go-arrow{margin-left:6px;width:38px;height:38px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:800;flex:none;transition:transform .2s}
 a.next:hover .go-arrow{transform:rotate(-45deg);background:var(--art)}
@@ -156,27 +184,147 @@ footer{text-align:center;padding:30px 24px 50px;color:var(--muted);font-size:.85
 .totop.show{opacity:1;pointer-events:auto}
 .totop:hover{transform:translateY(-4px)}
 
+
+/* ---------- CARTE ---------- */
+.mapwrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(280px,1fr);gap:24px;align-items:start;margin-top:10px}
+.mapbox{background:#fff;border:2px solid var(--ink);border-radius:var(--radius);padding:14px;box-shadow:6px 6px 0 var(--violet);position:relative}
+.mapbox svg{display:block;width:100%;height:auto}
+.fr{fill:#fffaf2;stroke:var(--ink);stroke-width:2.4;stroke-linejoin:round}
+.ring{fill:none;stroke:var(--violet);stroke-width:1.4;stroke-dasharray:5 7;opacity:0;animation:fadein .8s forwards}
+.ring-l{font-weight:700;font-family:"DM Sans",system-ui,sans-serif;fill:var(--violet);opacity:0;animation:fadein .8s forwards}
+@keyframes fadein{to{opacity:.85}}
+.home circle{fill:var(--sun);stroke:var(--ink);stroke-width:2.4}
+.home text{font:800 17px "Bricolage Grotesque",system-ui,sans-serif;fill:var(--ink)}
+.mk{cursor:pointer;outline:none}
+.mk .dot{fill:var(--ink);stroke:#fff;stroke-width:2.5;transition:fill .2s}
+.mk .homering{fill:var(--sun);stroke:var(--ink);stroke-width:1.5}
+.zoom{display:inline-flex;margin-bottom:6px;background:#efe6d6;border-radius:99px;padding:4px;z-index:2}
+.zoom button{border:0;background:none;border-radius:99px;padding:6px 12px;font:700 .8rem "DM Sans",system-ui,sans-serif;cursor:pointer;color:var(--muted)}
+.zoom button.on{background:#fff;color:var(--ink);box-shadow:0 2px 6px rgba(0,0,0,.08)}
+.mk text.n{font-weight:800;font-family:"DM Sans",system-ui,sans-serif;fill:#fff;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.mk text.c{font-weight:700;font-family:"DM Sans",system-ui,sans-serif;fill:var(--ink);paint-order:stroke;stroke:#fffaf2;stroke-linejoin:round;pointer-events:none}
+.mk .pop{transform-box:fill-box;transform-origin:center;animation:mkpop .5s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes mkpop{from{transform:scale(0)}to{transform:scale(1)}}
+.mk:hover .dot,.mk:focus .dot,.mk.on .dot{fill:var(--art)}
+.mk .halo{fill:none;stroke:var(--art);stroke-width:2.5;transform-box:fill-box;transform-origin:center;animation:halo 1.8s ease-out infinite}
+@keyframes halo{from{transform:scale(1);opacity:.9}to{transform:scale(2.1);opacity:0}}
+.maphint{font-size:.82rem;color:var(--muted);margin-top:8px;display:flex;gap:14px;flex-wrap:wrap}
+.maphint span{display:inline-flex;align-items:center;gap:6px}
+.maphint i{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--ink)}
+.maphint i.y{background:var(--ink);box-shadow:0 0 0 3px var(--sun),0 0 0 4px var(--ink)}
+.maphint i.h{background:none;border:2px solid var(--art)}
+.panel{background:#fff;border:2px solid var(--ink);border-radius:var(--radius);padding:18px;position:sticky;top:120px}
+.panel h3{font-size:1.4rem;font-weight:800;line-height:1.1}
+.panel .km{color:var(--muted);font-size:.88rem;margin:2px 0 12px}
+.panel ul{list-style:none;display:flex;flex-direction:column;gap:8px;max-height:58vh;overflow:auto;padding-right:4px}
+.panel li{display:flex;gap:10px;align-items:center;padding:8px;border-radius:14px;background:var(--s);animation:rise .35s ease both}
+.panel li[data-cat="art"]{--c:var(--art);--s:var(--art-soft)}.panel li[data-cat="uni"]{--c:var(--uni);--s:var(--uni-soft)}
+.panel li[data-cat="autre"]{--c:var(--autre);--s:var(--autre-soft)}.panel li[data-cat="spec"]{--c:var(--spec);--s:var(--spec-soft)}
+.panel li .pi{flex:none;width:34px;height:34px;border-radius:10px;background:#fff;color:var(--c);display:grid;place-items:center}
+.panel li .pi .i{width:20px;height:20px}
+.panel li .t{flex:1;min-width:0;font-size:.88rem;line-height:1.25}
+.panel li .t strong{display:block;font-size:.92rem}
+.panel li .t span{color:var(--muted);font-size:.8rem}
+.panel li button{flex:none;border:2px solid var(--ink);background:#fff;border-radius:99px;padding:5px 10px;font:700 .78rem "DM Sans",system-ui,sans-serif;cursor:pointer}
+.panel li button:hover{background:var(--ink);color:#fff}
+.panel .empty-p{color:var(--muted);font-size:.95rem}
+.panel .empty-p .i{width:40px;height:40px;display:block;margin-bottom:10px;color:var(--violet)}
+.card.flash{animation:flash 1.6s ease}
+@keyframes flash{0%,60%{box-shadow:0 0 0 6px var(--sun),6px 6px 0 var(--c)}100%{box-shadow:6px 6px 0 var(--c)}}
+.dist{color:var(--muted)}
+@media (max-width:860px){.mapwrap{grid-template-columns:1fr}.panel{position:static}}
 @media (max-width:640px){
+  .bar{position:static}
+  .zoom button{padding:5px 9px;font-size:.74rem}
   .ev{grid-template-columns:64px 1fr}
   .ev .go{grid-column:1/-1}
   .sep{display:none}
   .grid{grid-template-columns:1fr}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.card,.ev{opacity:1;transform:none}}
+
+/* ---------- BANDEAU ESAAT ---------- */
+a.tag{color:#fff;text-decoration:none;transition:background .2s}
+a.tag:hover{background:rgba(255,255,255,.35)}
+.esaat{margin-top:22px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;background:var(--ink);color:#fff;border-radius:20px;padding:14px 18px;max-width:900px;box-shadow:0 12px 30px rgba(27,21,48,.3);animation:pop .8s .3s both}
+.esaat .lbl{flex:none;font:800 1.5rem/1 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.02em;padding-right:16px;border-right:1.5px solid rgba(255,255,255,.25)}
+.esaat .lbl small{display:block;font:700 .66rem "DM Sans",system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--sun);margin-top:4px}
+.esaat .txt{flex:1 1 300px;font-size:.92rem;line-height:1.4}
+.esaat .txt strong{color:var(--sun)}
+.esaat .acts{display:flex;gap:8px;flex-wrap:wrap}
+.esaat .acts a{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font:700 .84rem "DM Sans",system-ui,sans-serif;padding:8px 14px;border-radius:99px;border:2px solid #fff;color:#fff;transition:background .2s,color .2s}
+.esaat .acts a.main{background:var(--sun);border-color:var(--sun);color:var(--ink)}
+.esaat .acts a:hover{background:#fff;color:var(--ink)}
+/* ---------- CONSEILS BOOK ---------- */
+.book{max-width:1180px;margin:0 auto;padding:10px 24px 10px}
+.book-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;margin:30px 0 18px}
+.book-head h2{font-size:clamp(1.8rem,4vw,2.6rem);font-weight:800;line-height:1;letter-spacing:-.02em}
+.book-head p{color:var(--muted);max-width:560px;margin-top:8px}
+.book-print{border:2px solid var(--ink);background:#fff;border-radius:99px;padding:8px 16px;font:700 .85rem "DM Sans",system-ui,sans-serif;cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+.book-print:hover{background:var(--ink);color:#fff}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.step{background:#fff;border:2px solid var(--ink);border-radius:var(--radius);padding:20px;position:relative}
+.step .k{font:800 .72rem "DM Sans",system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--c)}
+.step h3{font-size:1.25rem;font-weight:800;margin:4px 0 12px;line-height:1.15}
+.step ol{list-style:none;counter-reset:n;display:flex;flex-direction:column;gap:10px}
+.step li{counter-increment:n;display:grid;grid-template-columns:28px 1fr;gap:10px;font-size:.9rem;line-height:1.45}
+.step li::before{content:counter(n);width:26px;height:26px;border-radius:50%;background:var(--s);color:var(--c);display:grid;place-items:center;font:800 .8rem "DM Sans",system-ui,sans-serif}
+.step li b{font-weight:700}
+.step.s1{--c:var(--art);--s:var(--art-soft);box-shadow:6px 6px 0 var(--art)}
+.step.s2{--c:var(--uni);--s:var(--uni-soft);box-shadow:6px 6px 0 var(--uni)}
+.step.s3{--c:var(--autre);--s:var(--autre-soft);box-shadow:6px 6px 0 var(--autre)}
+.avoid{margin-top:22px;border:2px dashed var(--ink);border-radius:var(--radius);padding:18px 20px;display:grid;grid-template-columns:auto 1fr;gap:6px 18px;align-items:start}
+.avoid h3{font-size:1.15rem;font-weight:800;grid-row:span 2}
+.avoid ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.avoid li{font-size:.86rem;padding:6px 12px;border-radius:99px;background:#f3eee6}
+.avoid li::before{content:"✕";font-weight:800;color:var(--art);margin-right:6px}
+.book-src{font-size:.78rem;color:var(--muted);margin-top:14px}
+.book-src a{color:var(--muted)}
+@media (max-width:640px){.avoid{grid-template-columns:1fr}.esaat .lbl{border-right:0;padding-right:0}}
+@media print{
+  body.print-book > *:not(.book){display:none!important}
+  body.print-book .book{display:block!important;padding:0}
+  body.print-book .book-print{display:none}
+  body.print-book .step{box-shadow:none;break-inside:avoid}
+}
 @media print{.bar,.totop,.hero .blob,.hero .shape{display:none}.card{opacity:1;transform:none;break-inside:avoid}}
 </style>
 </head>
 <body>
 
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-art" viewBox="0 0 24 24"><path d="M11.4 14.6L20 6a1.4 1.4 0 0 0-2-2l-8.6 8.6"/><path d="M9.4 12.6l2 2"/><path d="M9.4 12.6c-2.6-.4-4.6 1.2-4.9 3.8-.2 1.6-1.1 2.5-2 2.8 2.8 1.3 7.1.7 8.9-2.6"/></symbol>
+ <symbol id="i-livre" viewBox="0 0 24 24"><path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5z"/><path d="M12 6.5v13"/></symbol>
+ <symbol id="i-ecran" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M9 20h6M12 16.5V20"/><path d="M10.5 8l4.2 2.3-1.9.6-.7 1.9z"/></symbol>
+ <symbol id="i-crayon" viewBox="0 0 24 24"><path d="M15.5 4.5l4 4L9 19l-5 1 1-5z"/><path d="M13.5 6.5l4 4"/></symbol>
+ <symbol id="i-equerre" viewBox="0 0 24 24"><path d="M4 20V4l16 16z"/><path d="M8 16v-4.4l4.4 4.4z"/></symbol>
+ <symbol id="i-chemin" viewBox="0 0 24 24"><path d="M12 21v-7M12 14L6.5 8.5M12 14l5.5-5.5"/><path d="M6 12.5V8h4.5M18 12.5V8h-4.5"/></symbol>
+ <symbol id="i-cintre" viewBox="0 0 24 24"><path d="M10 6a2 2 0 1 1 2 2v1.5"/><path d="M12 9.5l-8.4 7c-.6.5-.3 1.5.5 1.5h15.8c.8 0 1.1-1 .5-1.5z"/></symbol>
+ <symbol id="i-volume" viewBox="0 0 24 24"><path d="M12 3.5l7.5 4.2v8.6L12 20.5l-7.5-4.2V7.7z"/><path d="M4.5 7.7L12 12l7.5-4.3M12 12v8.5"/></symbol>
+ <symbol id="i-projo" viewBox="0 0 24 24"><path d="M4.2 9.4l6.6-3.3 2.4 4.8-6.6 3.3z"/><path d="M14.5 7l5.5-2.5M15.2 10.6l5.3 1.4"/><path d="M8.2 13l1 7M6 20h6"/></symbol>
+ <symbol id="i-son" viewBox="0 0 24 24"><path d="M3.5 12h1.5M7.5 8.5v7M11.5 5v14M15.5 9v6M19.5 11v2"/></symbol>
+ <symbol id="i-scene" viewBox="0 0 24 24"><path d="M3 4h18M3 20h18M4.5 4v16M19.5 4v16"/><path d="M4.5 4c0 5 2.8 7.4 5 8M19.5 4c0 5-2.8 7.4-5 8"/></symbol>
+ <symbol id="i-marionnette" viewBox="0 0 24 24"><path d="M4.5 3h15"/><path d="M6.5 3v9M17.5 3v9M12 3v5"/><circle cx="12" cy="10" r="2"/><path d="M12 12v5.5M6.5 12l5.5 2 5.5-2M12 17.5l-3 3.5M12 17.5l3 3.5"/></symbol>
+ <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6-5.5-6-11a6 6 0 0 1 12 0c0 5.5-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/></symbol>
+ <symbol id="i-carte" viewBox="0 0 24 24"><path d="M3.5 6.5L9 4.5l6 2 5.5-2v13l-5.5 2-6-2-5.5 2z"/><path d="M9 4.5v13M15 6.5v13"/></symbol>
+ <symbol id="i-etoile" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></symbol>
+ <symbol id="i-agenda" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+ <symbol id="i-boussole" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></symbol>
+</svg>
 <header class="hero">
   <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
   <svg class="shape s1" viewBox="0 0 100 100"><polygon points="50,0 61,35 98,35 68,57 79,91 50,70 21,91 32,57 2,35 39,35" fill="#ffc531"/></svg>
   <svg class="shape s2" viewBox="0 0 100 100"><rect x="15" y="15" width="70" height="70" rx="14" fill="none" stroke="#fff" stroke-width="10"/></svg>
   <div class="hero-inner">
-    <span class="tag">ESAAT · 1<sup>re</sup> STD2A · Orientation post-bac</span>
+    <a class="tag" href="https://www.esaat-roubaix.com/" target="_blank" rel="noopener" title="Site de l'ésaat">ESAAT · 1<sup>re</sup> STD2A · Orientation post-bac ↗</a>
     <h1><span>Portes</span> <span>ouvertes</span> <span>2027 ✦</span></h1>
     <p class="lead">Écoles d'art, universités, BUT, prépa, architecture, métiers du spectacle : toutes les dates pour aller voir sur place, rencontrer les étudiants et montrer son book.</p>
-    <a class="next" id="next" target="_blank" rel="noopener"></a>
+    <div class="esaat" id="esaat">
+      <div class="lbl">ésaat<small>Roubaix · chez nous</small></div>
+      <div class="txt" id="esaat-txt"><strong>Portes ouvertes post-bac :</strong> vendredi 5 février 2027 de 14 h à 17 h et samedi 6 février 2027 de 9 h à 12 h 30 et de 13 h 30 à 17 h. Design d'objet, d'espace, d'événement, graphique, textile et cinéma d'animation.</div>
+      <div class="acts"><a class="main" href="https://www.esaat-roubaix.com/jpo-post-bac-les-05-et-06-fevrier-2027/" target="_blank" rel="noopener">Programme de la JPO ↗</a><a href="https://www.esaat-roubaix.com/" target="_blank" rel="noopener">Site de l'ésaat ↗</a></div>
+    </div>
+    <div class="nexts" id="next"><div class="nexts-title">Les 3 prochaines portes ouvertes</div><div class="nexts-row" id="nexts-row"></div></div>
   </div>
   <svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none"><path d="M0,30 C240,70 480,0 720,25 C960,50 1200,5 1440,30 L1440,60 L0,60 Z" fill="#fffaf2"/></svg>
 </header>
@@ -185,17 +333,17 @@ footer{text-align:center;padding:30px 24px 50px;color:var(--muted);font-size:.85
   <div class="bar-inner">
     <div class="chips" id="cats">
       <button class="chip on" data-cat="all">Tout</button>
-      <button class="chip" data-cat="art">🎨 Écoles d'art</button>
-      <button class="chip" data-cat="uni">🎓 Universités</button>
-      <button class="chip" data-cat="autre">🧭 BUT · Prépa · Archi</button>
-      <button class="chip" data-cat="spec">🎭 Spectacle</button>
+      <button class="chip" data-cat="art"><svg class="i"><use href="#i-art"/></svg>Écoles d'art</button>
+      <button class="chip" data-cat="uni"><svg class="i"><use href="#i-livre"/></svg>Universités</button>
+      <button class="chip" data-cat="autre"><svg class="i"><use href="#i-chemin"/></svg>BUT · Prépa · Archi</button>
+      <button class="chip" data-cat="spec"><svg class="i"><use href="#i-scene"/></svg>Spectacle</button>
     </div>
     <span class="sep"></span>
     <div class="chips" id="zones">
       <button class="chip on" data-zone="all">Partout</button>
-      <button class="chip" data-zone="region">📍 Hauts-de-France</button>
-      <button class="chip" data-zone="national">🇫🇷 Ailleurs en France</button>
-      <button class="chip" data-fav>★ Mes favoris</button>
+      <button class="chip" data-zone="region"><svg class="i"><use href="#i-pin"/></svg>Hauts-de-France</button>
+      <button class="chip" data-zone="national"><svg class="i"><use href="#i-carte"/></svg>Ailleurs en France</button>
+      <button class="chip" data-fav><svg class="i"><use href="#i-etoile"/></svg>Mes favoris</button>
     </div>
     <label class="search">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
@@ -204,6 +352,7 @@ footer{text-align:center;padding:30px 24px 50px;color:var(--muted);font-size:.85
     <div class="views">
       <button class="on" data-view="cards">Fiches</button>
       <button data-view="cal">Calendrier</button>
+      <button data-view="map">Carte</button>
     </div>
   </div>
 </nav>
@@ -222,7 +371,40 @@ footer{text-align:center;padding:30px 24px 50px;color:var(--muted);font-size:.85
   </div>
 </main>
 
-<footer><a class="tool-link" href="https://premiereesaat-dotcom.github.io/Tests_Avenir/" target="_blank" rel="noopener">🧭 Pas encore sûr·e de ta voie ? Fais le test d'auto-orientation ↗</a><br>Informations reprises des documents d'orientation de l'ESAAT. Les dates « à confirmer » sont à vérifier sur le site de chaque établissement. Dernière vérification des dates : 11 décembre 2026.<br>Le ★ enregistre tes favoris sur cet ordinateur.</footer>
+<section class="book" id="book">
+  <div class="book-head">
+    <div><h2>Présenter son book</h2><p>Le book (ou portfolio) est la pièce maîtresse de presque toutes les candidatures : DN MADE, écoles d'art, prépas. Voici l'essentiel, de la sélection des travaux jusqu'à l'oral.</p></div>
+    <button class="book-print" id="book-print"><svg class="i"><use href="#i-crayon"/></svg>Imprimer ces conseils</button>
+  </div>
+  <div class="steps">
+    <div class="step s1"><div class="k">Étape 1</div><h3>Choisir les travaux</h3><ol>
+      <li><span><b>Lire les consignes de chaque école</b> avant tout : nombre de pages, format, poids du fichier, nommage, date limite. Pour les DN MADE, le dossier se dépose sur Parcoursup.</span></li>
+      <li><span><b>Peu mais fort :</b> en général 10 à 20 travaux suffisent. Un travail moyen affaiblit les autres : retire-le.</span></li>
+      <li><span><b>Montrer la démarche, pas seulement le résultat :</b> croquis, essais, carnets, étapes, pistes abandonnées. Le jury veut voir comment tu cherches.</span></li>
+      <li><span><b>Mélanger cours et travaux personnels,</b> et varier les techniques (dessin, volume, photo, numérique, couleur…).</span></li>
+      <li><span><b>Adapter à la formation visée :</b> plus d'espace et de maquettes pour un DN MADE Espace, du dessin d'observation et de personnages pour l'animation, de la typographie pour le graphisme.</span></li>
+    </ol></div>
+    <div class="step s2"><div class="k">Étape 2</div><h3>Mettre en page</h3><ol>
+      <li><span><b>Ouvrir et finir avec tes deux meilleurs projets :</b> ce sont ceux qu'on retient.</span></li>
+      <li><span><b>Une note courte par projet</b> (2 à 4 lignes) : le sujet, ton intention, la technique, le contexte (cours ou personnel).</span></li>
+      <li><span><b>Une mise en page sobre :</b> fond neutre, marges régulières, éléments alignés, une même police partout. C'est ton travail qui doit ressortir, pas le décor.</span></li>
+      <li><span><b>Des photos fidèles :</b> lumière du jour, fond uni, cadrage droit, sans filtre. Photographier les volumes sous plusieurs angles.</span></li>
+      <li><span><b>Faire relire :</b> zéro faute d'orthographe, un PDF léger et bien nommé (par exemple NOM_Prenom_Book.pdf).</span></li>
+    </ol></div>
+    <div class="step s3"><div class="k">Étape 3</div><h3>Le présenter à l'oral</h3><ol>
+      <li><span><b>Préparer 2 à 3 minutes de présentation,</b> puis laisser le jury poser ses questions. S'entraîner à voix haute, chronomètre en main.</span></li>
+      <li><span><b>Pour chaque projet, savoir dire :</b> pourquoi tu l'as fait, comment, ce que tu en as appris, ce que tu changerais.</span></li>
+      <li><span><b>Citer des références :</b> artistes, designers, expositions vues. Montrer sa curiosité compte autant que la technique.</span></li>
+      <li><span><b>Expliquer pourquoi cette école :</b> c'est là que les portes ouvertes servent. Note ce qui t'a plu sur place.</span></li>
+      <li><span><b>En présentiel, apporter les originaux et les carnets :</b> le jury aime feuilleter. Rester sincère : on peut dire qu'un projet n'a pas abouti et ce qu'il t'a appris.</span></li>
+    </ol></div>
+  </div>
+  <div class="avoid"><h3>À éviter</h3><ul>
+    <li>Un book « formaté » qui ressemble à tous les autres</li><li>Des copies ou du fan art sans démarche personnelle</li><li>Des images générées par IA présentées comme ton travail</li><li>Des photos floues, de travers ou trop sombres</li><li>Trop de travaux, sans tri</li><li>Des fautes d'orthographe</li><li>Ignorer les consignes techniques ou la date limite</li>
+  </ul></div>
+  <p class="book-src">Astuce : aux portes ouvertes, demande à voir des books d'étudiants et si un enseignant peut jeter un œil au tien. Certaines écoles proposent un accompagnement sur rendez-vous. Sources : <a href="https://www.onisep.fr/formation/les-principaux-domaines-de-formation/les-ecoles-d-art/ecoles-d-art-comment-reussir-son-book" target="_blank" rel="noopener">ONISEP, « Écoles d'art : comment réussir son book ? »</a> · <a href="https://www.onisep.fr/formation/les-principaux-domaines-de-formation/les-ecoles-d-art/ecoles-d-art-publiques-comment-reussir-les-concours-d-entree" target="_blank" rel="noopener">ONISEP, concours des écoles d'art publiques</a></p>
+</section>
+<footer><a class="tool-link" href="https://premiereesaat-dotcom.github.io/Tests_Avenir/" target="_blank" rel="noopener"><svg class="i"><use href="#i-boussole"/></svg> Pas encore sûr·e de ta voie ? Fais le test d'auto-orientation ↗</a><br>Informations reprises des documents d'orientation de l'ESAAT. Les dates « à confirmer » sont à vérifier sur le site de chaque établissement. Dernière vérification des dates : 11 décembre 2026.<br>Le ★ enregistre tes favoris sur cet ordinateur.</footer>
 <button class="totop" id="totop" aria-label="Revenir en haut">↑</button>
 
 <script>
@@ -477,11 +659,11 @@ function card(d){
   if(n){ const dt=D(n); ico=`<div class="ico"><b>${dt.getDate()}</b>${MOIS_C[dt.getMonth()]}</div>`; }
   else ico=`<div class="ico">à<br>conf.</div>`;
   const links = d.links.map(([l,u,main],i)=>`<a class="btn ${main||(!d.links.some(x=>x[2])&&i===0)?"main":""}" href="${u}" target="_blank" rel="noopener">${l} ↗</a>`).join("");
-  const cal = nextDate(d) ? `<button class="btn cal" data-ics="${d.id}">📅 Agenda</button>` : "";
-  return `<article class="card" data-cat="${d.cat}">
+  const cal = nextDate(d) ? `<button class="btn cal" data-ics="${d.id}">${svg("agenda")} Agenda</button>` : "";
+  return `<article class="card" id="card-${d.id}" data-cat="${d.cat}">
     <button class="fav ${favs.has(d.id)?"on":""}" data-fav="${d.id}" title="Ajouter à mes favoris">${favs.has(d.id)?"★":"☆"}</button>
     <div class="top"><span class="badge">${d.type||CAT[d.cat].label}</span><span class="badge zone">${d.zone==="region"?"Hauts-de-France":"National"}</span>${badgeFor(d)}</div>
-    <h3>${d.name}</h3><div class="place">📍 ${d.place}</div>
+    <div class="head">${pictoTiles(d)}<h3>${d.name}</h3></div><div class="place">${svg("pin")} ${d.place}${distTxt(d)?` <span class="dist">· ${distTxt(d)}</span>`:""}</div>
     <p class="desc">${d.desc}</p>
     <div class="jpo ${n?"":"tbc"}">${ico}<div class="txt"><strong>Portes ouvertes</strong>${d.jpo}${n?"":" — calendrier 2027 à vérifier sur le site"}</div></div>
     ${d.extra?`<p class="extra">${d.extra}</p>`:""}
@@ -490,13 +672,13 @@ function card(d){
 }
 
 function renderCards(list){
-  let html="";
+  let html=legend(list);
   for(const c of ["art","uni","autre","spec"]){
     const inCat = list.filter(d=>d.cat===c); if(!inCat.length) continue;
     html += `<h2 class="section-title"><span class="dot" style="background:${CAT[c].color}"></span>${CAT[c].title}<small>${inCat.length} établissement${inCat.length>1?"s":""}</small></h2>`;
     for(const z of ["region","national"]){
       const g = inCat.filter(d=>d.zone===z); if(!g.length) continue;
-      html += `<div class="sub-title">${z==="region"?"📍 En Hauts-de-France":"🇫🇷 Ailleurs en France"}</div><div class="grid">${g.map(card).join("")}</div>`;
+      html += `<div class="sub-title">${z==="region"?svg("pin")+" En Hauts-de-France":svg("carte")+" Ailleurs en France"}</div><div class="grid">${g.map(card).join("")}</div>`;
     }
   }
   return html;
@@ -516,7 +698,7 @@ function renderCal(list){
       const dt=D(e.dt), k2=days(e.dt);
       html+=`<div class="ev ${k2<0?"past":""}" data-cat="${e.d.cat}">
         <div class="d"><small>${JOURS[dt.getDay()]}</small><b>${dt.getDate()}</b><small>${MOIS_C[dt.getMonth()]}</small></div>
-        <div><h4>${e.d.name}</h4><p>${e.w?e.w+" · ":""}${e.d.place}${k2>=0&&k2<=30?` · <strong style="color:var(--art)">dans ${k2} j</strong>`:""}</p></div>
+        <div><h4>${svg(pictos(e.d)[0])}${e.d.name}</h4><p>${e.w?e.w+" · ":""}${e.d.place}${k2>=0&&k2<=30?` · <strong style="color:var(--art)">dans ${k2} j</strong>`:""}</p></div>
         <a class="btn go" href="${(e.d.links.find(x=>x[2])||e.d.links[0])[1]}" target="_blank" rel="noopener">Site ↗</a>
       </div>`;
     }
@@ -527,7 +709,7 @@ function renderCal(list){
     html+=`<section class="month"><h3>Dates à confirmer<span>${tbc.length} établissement${tbc.length>1?"s":""}</span></h3>`;
     for(const d of tbc){
       html+=`<div class="ev" data-cat="${d.cat}"><div class="d"><small>vers</small><b style="font-size:1rem;padding:6px 0">${d.tbc}</b></div>
-        <div><h4>${d.name}</h4><p>${d.jpo} · ${d.place}</p></div>
+        <div><h4>${svg(pictos(d)[0])}${d.name}</h4><p>${d.jpo} · ${d.place}</p></div>
         <a class="btn go" href="${d.links[0][1]}" target="_blank" rel="noopener">Vérifier ↗</a></div>`;
     }
     html+="</section>";
@@ -535,25 +717,188 @@ function renderCal(list){
   return html;
 }
 
+
+/* ---------- CARTE ---------- */
+/* Tracé simplifié de la France métropolitaine (longitude, latitude) */
+const FR = [[2.37,51.05],[2.9,51.0],[3.2,50.75],[3.65,50.45],[4.2,50.28],[4.85,50.15],[4.9,49.8],[5.4,49.6],[5.85,49.5],[6.4,49.47],[6.75,49.17],[7.4,49.17],[8.2,48.97],[7.8,48.5],[7.6,48.0],[7.58,47.58],[7.0,47.45],[6.9,47.3],[6.45,46.98],[6.1,46.6],[6.15,46.2],[6.8,46.4],[6.85,45.83],[7.15,45.45],[6.65,45.1],[7.0,44.85],[6.9,44.4],[7.65,44.15],[7.5,43.78],[7.2,43.66],[6.95,43.52],[6.65,43.2],[5.93,43.08],[5.37,43.21],[4.75,43.38],[4.1,43.5],[3.4,43.25],[3.05,42.8],[3.17,42.44],[2.5,42.35],[1.75,42.5],[0.7,42.8],[-0.3,42.8],[-1.4,43.05],[-1.78,43.37],[-1.45,43.6],[-1.25,44.4],[-1.25,44.65],[-1.15,45.4],[-1.25,45.75],[-1.15,46.15],[-1.75,46.5],[-2.15,46.85],[-2.15,47.15],[-2.55,47.3],[-2.8,47.5],[-3.4,47.7],[-4.1,47.82],[-4.37,47.8],[-4.73,48.04],[-4.5,48.3],[-4.78,48.5],[-4.4,48.65],[-3.95,48.73],[-3.2,48.85],[-2.6,48.55],[-2.0,48.66],[-1.55,48.68],[-1.6,49.2],[-1.85,49.55],[-1.9,49.72],[-1.6,49.67],[-1.25,49.7],[-1.15,49.38],[-0.25,49.3],[0.1,49.47],[0.2,49.7],[1.08,49.93],[1.6,50.2],[1.58,50.73],[1.85,50.95]];
+const CORSE = [[9.4,43.0],[9.55,42.6],[9.45,42.0],[9.25,41.38],[8.85,41.55],[8.6,41.9],[8.6,42.35],[9.0,42.65],[9.3,42.72]];
+const HOME = {name:"ESAAT · Roubaix", ll:[3.17,50.69]};
+const prj = ([lon,lat]) => [ (lon+5.2)*68.8, (51.6-lat)*100 ];
+const pathOf = pts => { const P=pts.map(prj), n=P.length, f=v=>v.toFixed(1); let d=`M${f(P[0][0])},${f(P[0][1])}`;
+  for(let i=0;i<n;i++){ const p0=P[(i-1+n)%n],p1=P[i],p2=P[(i+1)%n],p3=P[(i+2)%n], t=.16;
+    d+=`C${f(p1[0]+(p2[0]-p0[0])*t)},${f(p1[1]+(p2[1]-p0[1])*t)} ${f(p2[0]-(p3[0]-p1[0])*t)},${f(p2[1]-(p3[1]-p1[1])*t)} ${f(p2[0])},${f(p2[1])}`; }
+  return d+"Z"; };
+function km([a,b],[c,d]){ const r=Math.PI/180, x=Math.sin((d-b)*r/2)**2+Math.cos(b*r)*Math.cos(d*r)*Math.sin((c-a)*r/2)**2; return Math.round(12742*Math.asin(Math.sqrt(x))); }
+
+/* Villes (regroupées quand elles sont très proches) */
+const CITY = {
+  lille:{n:"Métropole lilloise",ll:[3.07,50.63],lab:"left",hdf:1,home:1}, dunkerque:{n:"Dunkerque",ll:[2.38,51.03],lab:"left",hdf:1}, cambrai:{n:"Cambrai",ll:[3.24,50.18],lab:"left",hdf:1},
+  valenciennes:{n:"Valenciennes",ll:[3.52,50.36],hdf:1}, amiens:{n:"Amiens",ll:[2.30,49.89],lab:"left",hdf:1}, stquentin:{n:"Saint-Quentin",ll:[3.29,49.85],hdf:1},
+  hdf:{n:"Hauts-de-France",ll:[2.85,50.35],lab:"left",home:1},
+  charleville:{n:"Charleville-Mézières",ll:[4.72,49.77],lab:"left"}, paris:{n:"Paris et Île-de-France",ll:[2.35,48.86],lab:"left"},
+  strasbourg:{n:"Strasbourg",ll:[7.75,48.58]}, nancy:{n:"Nancy",ll:[6.18,48.69],lab:"left"}, besancon:{n:"Besançon",ll:[6.02,47.24]},
+  lyon:{n:"Lyon",ll:[4.84,45.76]}, toulouse:{n:"Toulouse & Montauban",ll:[1.44,43.6]}, bordeaux:{n:"Bordeaux",ll:[-0.58,44.84]},
+  nimes:{n:"Nîmes",ll:[4.36,43.84],lab:"left"}, marseille:{n:"Marseille",ll:[5.37,43.3]}
+};
+/* Ville(s) de chaque établissement, et coordonnées réelles pour la distance */
+const GEO = {
+ "ESÄ — École supérieure d'art":[["lille",[3.16,50.72]],["dunkerque",[2.38,51.03]]],
+ "ÉSAD Amiens":[["amiens",[2.30,49.89]]], "Ésac Cambrai":[["cambrai",[3.24,50.18]]],
+ "Écoles supérieures d'arts appliqués de Paris":[["paris",[2.35,48.86]]], "École des Arts Décoratifs — PSL (ENSAD)":[["paris",[2.345,48.84]]],
+ "ENSCI — Les Ateliers":[["paris",[2.38,48.86]]], "HEAR — Haute école des arts du Rhin":[["strasbourg",[7.75,48.58]]],
+ "ENSBA Lyon — Beaux-Arts de Lyon":[["lyon",[4.84,45.76]]], "Beaux-Arts de Paris":[["paris",[2.33,48.857]]],
+ "ESNAM — École nationale supérieure des arts de la marionnette":[["charleville",[4.72,49.77]]],
+ "Université de Lille":[["lille",[3.16,50.72]]], "UPHF — Université polytechnique Hauts-de-France":[["valenciennes",[3.52,50.33]]],
+ "Université catholique de Lille — École LiDD":[["lille",[3.05,50.63]]], "UPJV — Université de Picardie Jules Verne":[["amiens",[2.30,49.89]]],
+ "Université Toulouse — Jean Jaurès":[["toulouse",[1.40,43.58]]], "Université de Strasbourg":[["strasbourg",[7.76,48.58]]],
+ "Université Paris 1 Panthéon-Sorbonne":[["paris",[2.34,48.85]]], "Université Bordeaux Montaigne":[["bordeaux",[-0.61,44.80]]],
+ "Nîmes Université":[["nimes",[4.36,43.84]]], "Université Gustave Eiffel":[["paris",[2.60,48.84]]],
+ "Lycée Jean Rostand — BTS Métiers de l'audiovisuel, option son":[["lille",[3.18,50.69]]],
+ "Lycée Henri Martin — BTS Métiers de l'audiovisuel, option son":[["stquentin",[3.29,49.85]]],
+ "Lycée Paul Poiret":[["paris",[2.38,48.86]]], "Lycée La Source":[["paris",[2.48,48.84]]], "Lycée Jules Verne":[["paris",[2.16,48.94]]],
+ "La Martinière Diderot":[["lyon",[4.83,45.77]]], "ENSAAMA — Sculpture appliquée à l'espace scénique":[["paris",[2.30,48.83]]],
+ "Lycée Claude Daunot":[["nancy",[6.18,48.69]]], "Lycée Louis Pasteur":[["besancon",[6.02,47.24]]], "Lycée Blaise Pascal":[["marseille",[5.40,43.30]]],
+ "ENSATT — Arts et techniques du théâtre":[["lyon",[4.80,45.76]]], "École du TNS — Théâtre national de Strasbourg":[["strasbourg",[7.75,48.59]]],
+ "IUT de Lille — site de Tourcoing":[["lille",[3.16,50.72]]], "IUT de Valenciennes (UPHF)":[["valenciennes",[3.52,50.33]]],
+ "Lycée Jean-Prouvé — CPES-CAAP":[["lille",[2.99,50.64]]], "ENSAP Lille — Architecture et paysage":[["lille",[3.13,50.61]]]
+};
+const geoOf = d => GEO[d.name] || [];
+const distOf = d => { const g=geoOf(d); return g.length ? Math.min(...g.map(x=>km(HOME.ll,x[1]))) : null; };
+const distTxt = d => { const k=distOf(d); if(k===null) return ""; return k<2 ? "à Roubaix" : k<25 ? `à ${k} km de l'ESAAT` : `≈ ${k} km de Roubaix`; };
+
+let mapSel = null, mapZoom = "fr";
+const VIEWS = { fr:[0,0,1045,1045], nord:[430,-5,300,300] };
+function clustersFor(list, zoom){
+  const cl = {};
+  list.forEach(d=>{ const seen=new Set(); geoOf(d).forEach(([c])=>{
+    const k = (zoom==="fr" && CITY[c].hdf) ? "hdf" : c;
+    if(seen.has(k)) return; seen.add(k); (cl[k]=cl[k]||[]).push(d); }); });
+  return cl;
+}
+function renderMap(list){
+  const clusters = clustersFor(list, mapZoom);
+  const [vx,vy,vw,vh] = VIEWS[mapZoom], u = vw/1045;
+  const [hx,hy] = prj(HOME.ll);
+  const pxKmX = 68.8/(111.2*Math.cos(HOME.ll[1]*Math.PI/180)), pxKmY = 100/111.2;
+  const radii = mapZoom==="fr" ? [100,250,500,750] : [50,100,150,200];
+  const rings = radii.map((r,i)=>`<ellipse class="ring" vector-effect="non-scaling-stroke" style="animation-delay:${.2+i*.15}s" cx="${hx}" cy="${hy}" rx="${(r*pxKmX).toFixed(1)}" ry="${(r*pxKmY).toFixed(1)}"/>
+    <text class="ring-l" font-size="${(19*u).toFixed(2)}" style="animation-delay:${.2+i*.15}s" x="${(hx+r*pxKmX*0.72).toFixed(1)}" y="${(hy+r*pxKmY*0.70+6*u).toFixed(1)}">${r} km</text>`).join("");
+  const order = Object.keys(clusters).sort((a,b)=>CITY[b].ll[1]-CITY[a].ll[1]);
+  const marks = order.map((c,i)=>{
+    const [x,y]=prj(CITY[c].ll), n=clusters[c].length, r=(13+Math.sqrt(n)*6)*u;
+    const soon = clusters[c].some(d=>{const t=nextDate(d); return t && days(t)>=1 && days(t)<=45;});
+    const left = CITY[c].lab==="left", fs=(21*u).toFixed(2);
+    let name = CITY[c].n.replace(" et Île-de-France","").replace(" & Montauban","");
+    if(c==="lille" || c==="hdf") name += " · ESAAT";
+    return `<g class="mk ${mapSel===c?"on":""}" data-city="${c}" tabindex="0" role="button" aria-label="${CITY[c].n} : ${n} établissement${n>1?"s":""}">
+      ${soon?`<circle class="halo" vector-effect="non-scaling-stroke" cx="${x}" cy="${y}" r="${r}"/>`:""}
+      <g class="pop" style="animation-delay:${.3+i*.05}s">
+        ${CITY[c].home?`<circle class="homering" vector-effect="non-scaling-stroke" cx="${x}" cy="${y}" r="${r+5*u}"/>`:""}
+        <circle class="dot" vector-effect="non-scaling-stroke" cx="${x}" cy="${y}" r="${r}"/>
+        <text class="n" font-size="${(19*u).toFixed(2)}" x="${x}" y="${y}">${n}</text></g>
+      <text class="c" font-size="${fs}" style="stroke-width:${(6*u).toFixed(2)}px" x="${left?x-r-9*u:x+r+9*u}" y="${y+7*u}" text-anchor="${left?"end":"start"}">${name}</text></g>`;
+  }).join("");
+  const map = `<svg viewBox="${vx} ${vy} ${vw} ${vh}" role="img" aria-label="Carte des établissements">
+    <defs><clipPath id="frclip"><path d="${pathOf(FR)}"/><path d="${pathOf(CORSE)}"/></clipPath></defs>
+    <path class="fr" vector-effect="non-scaling-stroke" d="${pathOf(FR)}"/><path class="fr" vector-effect="non-scaling-stroke" d="${pathOf(CORSE)}"/>
+    <g clip-path="url(#frclip)">${rings}</g>
+    ${marks}
+  </svg>`;
+  const zbtn = `<div class="zoom"><button data-zoom="fr" class="${mapZoom==="fr"?"on":""}">France entière</button><button data-zoom="nord" class="${mapZoom==="nord"?"on":""}">Zoom Nord &amp; Paris</button></div>`;
+  return `${legend(list)}<div class="mapwrap"><div><div class="mapbox">${zbtn}${map}</div>
+    <div class="maphint"><span><i></i>Nombre d'établissements</span><span><i class="y"></i>L'ESAAT est ici</span><span><i class="h"></i>Portes ouvertes dans moins de 45 jours</span><span>Pointillés : distance à vol d'oiseau depuis Roubaix</span></div></div>
+    <aside class="panel" id="panel">${panelHtml(mapSel && clusters[mapSel] ? mapSel : null, clusters)}</aside></div>`;
+}
+function panelHtml(c, clusters){
+  if(!c) return `<p class="empty-p">${svg("pin")}Clique sur un point de la carte pour voir les établissements de la ville, leurs prochaines portes ouvertes et la distance depuis Roubaix.</p>`;
+  const list = clusters[c].slice().sort((a,b)=>(nextDate(a)||"9").localeCompare(nextDate(b)||"9"));
+  const k = km(HOME.ll, CITY[c].ll);
+  const sub = c==="hdf" ? `Dans la région · <a href="#" data-zoom="nord" style="color:var(--violet);font-weight:700">zoomer sur la carte</a>` : k<25 ? "Tout près de l'ESAAT" : `≈ ${k} km de Roubaix à vol d'oiseau`;
+  return `<h3>${CITY[c].n}</h3><p class="km">${sub} · ${list.length} établissement${list.length>1?"s":""}</p>
+  <ul>${list.map((d,i)=>{ const t=nextDate(d); let when;
+      if(t){ const dt=D(t), j=days(t); when = j===0 ? "Portes ouvertes aujourd'hui" : `JPO ${JOURS[dt.getDay()]} ${dt.getDate()} ${MOIS[dt.getMonth()]}`; }
+      else when = d.dates ? "Portes ouvertes passées" : "Date à confirmer";
+      return `<li data-cat="${d.cat}" style="animation-delay:${i*40}ms"><span class="pi">${svg(pictos(d)[0])}</span>
+        <span class="t"><strong>${d.name.split(" — ")[0]}</strong><span>${when}${c==="hdf"||c==="paris"?" · "+d.place.split(" · ")[0]:""}</span></span>
+        <button data-goto="${d.id}">Fiche</button></li>`; }).join("")}</ul>`;
+}
+function goToCard(id){
+  state.view="cards"; document.querySelectorAll(".views button").forEach(x=>x.classList.toggle("on",x.dataset.view==="cards"));
+  render();
+  const el=document.getElementById("card-"+id); if(!el) return;
+  setTimeout(()=>{ el.scrollIntoView({behavior:"smooth",block:"center"}); el.classList.add("flash"); setTimeout(()=>el.classList.remove("flash"),1700); },350);
+}
+
 const out = document.getElementById("out");
 function render(){
   const list = DATA.filter(matches);
   if(!list.length){ out.innerHTML = `<p class="empty">${state.fav?"Aucun favori pour l'instant : clique sur ☆ en haut à droite d'une fiche.":"Aucun établissement ne correspond… essaie un autre mot !"}</p>`; return; }
-  out.innerHTML = state.view==="cards" ? renderCards(list) : renderCal(list);
+  out.innerHTML = state.view==="cards" ? renderCards(list) : state.view==="cal" ? renderCal(list) : renderMap(list);
   out.querySelectorAll(".card,.ev").forEach((el,i)=>{ el.style.animationDelay=(Math.min(i,14)*55)+"ms"; requestAnimationFrame(()=>el.classList.add("in")); });
 }
 
-/* Prochaine JPO */
+/* Pictogrammes par type de formation */
+const PICTO_LABEL = {art:"École d'art",livre:"Licence (université)",ecran:"BUT MMI",crayon:"Prépa CPES-CAAP",equerre:"Architecture",
+  cintre:"Costume",volume:"Décor",projo:"Régie lumière",son:"Son",scene:"École de théâtre",marionnette:"Marionnette"};
+const PICTO_EXCEPT = {"Lycée Paul Poiret":["cintre","projo","son"]};
+function pictos(d){
+  if(PICTO_EXCEPT[d.name]) return PICTO_EXCEPT[d.name];
+  const t=d.type||"";
+  if(d.cat==="art") return ["art"];
+  if(d.cat==="uni") return ["livre"];
+  if(t==="BUT MMI") return ["ecran"];
+  if(t==="CPES-CAAP") return ["crayon"];
+  if(t==="Architecture") return ["equerre"];
+  if(t.includes("Son")) return ["son"];
+  if(t.includes("Décor")) return ["volume"];
+  if(t.includes("Régie")) return ["projo","son"];
+  if(t==="DN MADE Spectacle") return ["cintre"];
+  if(t==="Grande école") return ["scene"];
+  if(t==="Marionnette") return ["marionnette"];
+  return ["art"];
+}
+const svg = (k,cls="i") => `<svg class="${cls}" aria-hidden="true"><use href="#i-${k}"/></svg>`;
+const pictoTiles = d => `<div class="picto" title="${pictos(d).map(k=>PICTO_LABEL[k]).join(" · ")}">${pictos(d).map(k=>`<span>${svg(k)}</span>`).join("")}</div>`;
+function legend(list){
+  const used=new Set(list.flatMap(pictos));
+  return `<div class="legend"><b>Repères</b>${Object.keys(PICTO_LABEL).filter(k=>used.has(k)).map(k=>`<span>${svg(k)}${PICTO_LABEL[k]}</span>`).join("")}</div>`;
+}
+
+/* Les 3 prochaines JPO, à partir de demain (le jour même, trop tard pour s'organiser) */
 (function(){
-  const all=[]; DATA.forEach(d=>(d.dates||[]).forEach(([dt])=>{ if(days(dt)>=0) all.push({d,dt}); }));
-  all.sort((a,b)=>a.dt.localeCompare(b.dt));
-  const el=document.getElementById("next");
-  if(!all.length){ el.remove(); return; }
-  const n=all[0], k=days(n.dt), dt=D(n.dt);
-  const link=(n.d.links.find(x=>x[2])||n.d.links[0])[1];
-  el.href=link; el.title="Ouvrir le site : "+n.d.name;
-  el.innerHTML=`<div class="count">${k===0?"Aujourd'hui":"J-"+k}</div><div><small>Prochaine porte ouverte</small><strong>${n.d.name}</strong><small>${JOURS[dt.getDay()]} ${dt.getDate()} ${MOIS[dt.getMonth()]} ${dt.getFullYear()}</small><span class="go-txt">Voir le site de l'école</span></div><span class="go-arrow">→</span>`;
+  const all=[]; DATA.forEach(d=>(d.dates||[]).forEach(([dt,w])=>{ if(days(dt)>=1) all.push({d,dt,w}); }));
+  all.sort((a,b)=>a.dt.localeCompare(b.dt)||((a.d.zone==="region"?0:1)-(b.d.zone==="region"?0:1)));
+  const seen=new Set(), pick=[];
+  for(const e of all){ if(seen.has(e.d.id)) continue; seen.add(e.d.id); pick.push(e); if(pick.length===3) break; }
+  const box=document.getElementById("next");
+  if(!pick.length){ box.remove(); return; }
+  document.getElementById("nexts-row").innerHTML = pick.map(e=>{
+    const dt=D(e.dt), k=days(e.dt), link=(e.d.links.find(x=>x[2])||e.d.links[0])[1];
+    return `<a class="nx" data-cat="${e.d.cat}" href="${link}" target="_blank" rel="noopener" title="Ouvrir le site : ${e.d.name.replace(/"/g,"")}">
+      <div class="when"><small>${JOURS[dt.getDay()]}</small><b>${dt.getDate()}</b><small>${MOIS_C[dt.getMonth()]}</small></div>
+      <div class="who"><strong>${e.d.name.split(" — ")[0]}</strong><span>${e.d.place.split(" · ")[0]}</span><em>${k===1?"Demain":"Dans "+k+" jours"} · voir le site ↗</em></div>
+      <span class="pic">${svg(pictos(e.d)[0])}</span></a>`;
+  }).join("");
 })();
+
+
+
+/* Bandeau ESAAT : se met à jour seul après la JPO post-bac */
+(function(){
+  const t=document.getElementById("esaat-txt"); if(!t) return;
+  if(days("2027-02-06")<0){
+    t.innerHTML = days("2027-03-27")>=0
+      ? '<strong>Portes ouvertes pré-bac :</strong> samedi 27 mars 2027 (pour les élèves de 3e). Les portes ouvertes post-bac ont eu lieu les 5 et 6 février.'
+      : '<strong>Portes ouvertes 2027 terminées.</strong> Retrouve les prochaines dates sur le site de l\'ésaat.';
+  } else {
+    const k=days("2027-02-05");
+    if(k>=0 && k<=30) t.innerHTML += ` <strong>${k===0?"C'est aujourd'hui !":"Dans "+k+" jour"+(k>1?"s":"")}</strong>`;
+  }
+})();
+document.getElementById("book-print").addEventListener("click",()=>{
+  document.body.classList.add("print-book"); window.print();
+  setTimeout(()=>document.body.classList.remove("print-book"),500);
+});
 
 /* Événements */
 document.getElementById("cats").addEventListener("click",e=>{
@@ -571,7 +916,17 @@ document.querySelector(".views").addEventListener("click",e=>{
   const b=e.target.closest("button"); if(!b) return;
   state.view=b.dataset.view; document.querySelectorAll(".views button").forEach(x=>x.classList.toggle("on",x===b)); render();
 });
+function selectCity(c){
+  mapSel=c; document.querySelectorAll(".mk").forEach(m=>m.classList.toggle("on",m.dataset.city===c));
+  const clusters=clustersFor(DATA.filter(matches), mapZoom);
+  const p=document.getElementById("panel"); p.innerHTML=panelHtml(c,clusters);
+  if(innerWidth<860) p.scrollIntoView({behavior:"smooth",block:"start"});
+}
+out.addEventListener("keydown",e=>{ const m=e.target.closest(".mk"); if(m&&(e.key==="Enter"||e.key===" ")){ e.preventDefault(); selectCity(m.dataset.city);} });
 out.addEventListener("click",e=>{
+  const z=e.target.closest("[data-zoom]"); if(z){ e.preventDefault(); mapZoom=z.dataset.zoom; if(mapSel==="hdf") mapSel=null; render(); return; }
+  const m=e.target.closest(".mk"); if(m){ selectCity(m.dataset.city); return; }
+  const g=e.target.closest("[data-goto]"); if(g){ goToCard(g.dataset.goto); return; }
   const f=e.target.closest("[data-fav]");
   if(f){ const id=f.dataset.fav; favs.has(id)?favs.delete(id):favs.add(id); saveFavs();
     f.classList.toggle("on",favs.has(id)); f.textContent=favs.has(id)?"★":"☆"; if(state.fav) render(); return; }
