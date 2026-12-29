@@ -606,7 +606,7 @@ html.motion .g-head.vu .num{transform:none}
     <article class="fl p-prep" id="fl-prep"><div class="fl-top"><span class="fl-ic"><svg class="i"><use href="#i-crayon"/></svg></span><h3>Prépas artistiques<small>CPES-CAAP et classes préparatoires</small></h3></div>
       <div class="facts"><div><b>1 an</b>préparation</div><div><b>Lycée</b>ou école</div><div><b>Book</b>et dossier</div></div>
       <p>Une année pour muscler son book et préparer les concours des écoles d'art, d'architecture ou étrangères.</p>
-      <ul><li>Les CPES-CAAP sont publiques et gratuites (Lycée Jean-Prouvé à Lomme dans la région).</li><li>Une année de prépa est souvent demandée pour entrer dans les écoles suisses.</li></ul>
+      <ul><li>Les CPES-CAAP sont publiques et gratuites. Une seule dans la région : au lycée Louis-Thuillier, à Amiens.</li><li>Une année de prépa est souvent demandée pour entrer dans les écoles suisses.</li></ul>
       <div class="fl-acts"><button data-jump="autre">Voir les portes ouvertes</button></div></article>
 
     <article class="fl p-priv" id="fl-priv"><div class="fl-top"><span class="fl-ic"><svg class="i"><use href="#i-cle"/></svg></span><h3>Écoles privées<small>Bachelors et écoles de design</small></h3></div>
@@ -928,11 +928,8 @@ const DATA = [
  jpo:"Samedi 6 février 2027, de 9 h à 17 h",
  dates:[["2027-02-06","9 h – 17 h"]],
  links:[["Site de l'IUT","https://www.uphf.fr/iut"]]},
-{cat:"autre",zone:"region",type:"CPES-CAAP",name:"Lycée Jean-Prouvé — CPES-CAAP",place:"Lomme",
- desc:"Classe préparatoire publique et gratuite d'un an : consolider son book, développer une démarche personnelle et préparer les concours des grandes écoles d'art ou d'architecture. Dessin, pratiques plastiques contemporaines, culture artistique. Parcoursup : dossier scolaire + portfolio.",
- jpo:"Samedi 23 janvier 2027, de 9 h à 16 h 30",
- dates:[["2027-01-23","9 h – 16 h 30"]],
- links:[["Site du lycée","https://jprouve-lomme.etab.ac-lille.fr"]]},
+{cat:"autre",zone:"region",type:"CPES-CAAP",name:"Lycée Louis-Thuillier — CPES-CAAP",place:"Amiens",  desc:"La seule prépa publique et gratuite aux écoles d'art des Hauts-de-France. Une année pour consolider son book, expérimenter (2D, volume, numérique) et préparer les concours des écoles d'art, d'architecture ou de l'image. 24 places, internat possible. Parcoursup : dossier et portfolio, puis entretien de 15 minutes.",  jpo:"Samedis 16 janvier et 13 février 2027, de 8 h 30 à 13 h",  dates:[["2027-01-16","8 h 30 – 13 h"],["2027-02-13","8 h 30 – 13 h"]],  links:[["Fiche Parcoursup","https://dossier.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=29252",true],["Fiche ONISEP","https://www.onisep.fr/ressources/structures-enseignement/hauts-de-france/somme/lycee-louis-thuillier"]]},
+{cat:"autre",zone:"region",type:"BTS · Agencement",name:"Lycée Jean-Prouvé — BTS Étude et réalisation d'agencement",place:"Lomme",  desc:"Lycée des métiers du bâtiment et du bois. Pour un élève de STD2A, la formation à retenir est le BTS Étude et réalisation d'agencement : concevoir et faire réaliser des aménagements intérieurs (boutiques, stands, bureaux, logements), du dessin à la fabrication. En 2 ans, à temps plein ou en apprentissage. Parcoursup : dossier scolaire.",  jpo:"Samedi 23 janvier 2027, de 9 h à 16 h",  dates:[["2027-01-23","9 h – 16 h"]],  links:[["Fiche ONISEP du lycée","https://www.onisep.fr/ressources/structures-enseignement/hauts-de-france/nord/lycee-jean-prouve-lomme",true]]},
 {cat:"autre",zone:"region",type:"Architecture",name:"ENSAP Lille — Architecture et paysage",place:"Villeneuve-d'Ascq · Université de Lille",
  desc:"DEEA (grade de Licence, 3 ans) puis Diplôme d'État d'architecte (grade de Master, 5 ans), avec une 1re année commune architecture et paysage. Profil STD2A apprécié (dessin technique, maquette, sens de l'espace) avec un dossier solide en matières générales. Parcoursup + entretien oral.",
  jpo:"Samedi 30 janvier 2027, de 9 h à 17 h",extra:"Conférences de présentation en amphithéâtre à 10 h, 12 h et 14 h.",
@@ -1089,7 +1086,7 @@ const CITY = {
 /* Ville(s) de chaque établissement, et coordonnées réelles pour la distance */
 const GEO = {
  "ESÄ — École supérieure d'art":[["lille",[3.16,50.72]],["dunkerque",[2.38,51.03]]],
- "ÉSAD Amiens":[["amiens",[2.30,49.89]]], "Ésac Cambrai":[["cambrai",[3.24,50.18]]],
+ "ÉSAD Amiens":[["amiens",[2.30,49.89]]], "Lycée Louis-Thuillier — CPES-CAAP":[["amiens",[2.30,49.89]]], "Ésac Cambrai":[["cambrai",[3.24,50.18]]],
  "Écoles supérieures d'arts appliqués de Paris":[["paris",[2.35,48.86]]], "École des Arts Décoratifs — PSL (ENSAD)":[["paris",[2.345,48.84]]],
  "ENSCI — Les Ateliers":[["paris",[2.38,48.86]]], "HEAR — Haute école des arts du Rhin":[["strasbourg",[7.75,48.58]]],
  "ENSBA Lyon — Beaux-Arts de Lyon":[["lyon",[4.84,45.76]]], "Beaux-Arts de Paris":[["paris",[2.33,48.857]]],
@@ -1106,7 +1103,7 @@ const GEO = {
  "Lycée Claude Daunot":[["nancy",[6.18,48.69]]], "Lycée Louis Pasteur":[["besancon",[6.02,47.24]]], "Lycée Blaise Pascal":[["marseille",[5.40,43.30]]],
  "ENSATT — Arts et techniques du théâtre":[["lyon",[4.80,45.76]]], "École du TNS — Théâtre national de Strasbourg":[["strasbourg",[7.75,48.59]]],
  "IUT de Lille — site de Tourcoing":[["lille",[3.16,50.72]]], "IUT de Valenciennes (UPHF)":[["valenciennes",[3.52,50.33]]],
- "Lycée Jean-Prouvé — CPES-CAAP":[["lille",[2.99,50.64]]], "ENSAP Lille — Architecture et paysage":[["lille",[3.13,50.61]]]
+ "Lycée Jean-Prouvé — BTS Étude et réalisation d'agencement":[["lille",[2.99,50.64]]], "ENSAP Lille — Architecture et paysage":[["lille",[3.13,50.61]]]
 };
 const geoOf = d => GEO[d.name] || [];
 const distOf = d => { const g=geoOf(d); return g.length ? Math.min(...g.map(x=>km(HOME.ll,x[1]))) : null; };
@@ -1194,6 +1191,7 @@ function pictos(d){
   if(d.cat==="uni") return ["livre"];
   if(t==="BUT MMI") return ["ecran"];
   if(t==="CPES-CAAP") return ["crayon"];
+  if(t.includes("Agencement")) return ["volume"];
   if(t==="Architecture") return ["equerre"];
   if(t.includes("Son")) return ["son"];
   if(t.includes("Décor")) return ["volume"];
