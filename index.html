@@ -287,6 +287,97 @@ a.tag:hover{background:rgba(255,255,255,.35)}
   body.print-book .book-print{display:none}
   body.print-book .step{box-shadow:none;break-inside:avoid}
 }
+
+/* ---------- MENU DE RUBRIQUES ---------- */
+.topnav{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;animation:pop .8s .2s both}
+.topnav a{display:inline-flex;align-items:center;gap:7px;text-decoration:none;color:#fff;font:700 .86rem "DM Sans",system-ui,sans-serif;padding:8px 14px;border-radius:99px;border:1.5px solid rgba(255,255,255,.55);background:rgba(255,255,255,.1);backdrop-filter:blur(6px);transition:background .2s,color .2s}
+.topnav a:hover{background:#fff;color:var(--ink)}
+.topnav .i{width:1.05em;height:1.05em}
+/* ---------- RUBRIQUES GUIDE ---------- */
+.guide{max-width:1180px;margin:0 auto;padding:20px 24px 10px;scroll-margin-top:20px}
+.g-head{margin:34px 0 20px;display:grid;grid-template-columns:auto 1fr;gap:6px 18px;align-items:center}
+.g-head .num{grid-row:span 2;width:64px;height:64px;border-radius:20px;display:grid;place-items:center;color:#fff;background:var(--c)}
+.g-head .num .i{width:32px;height:32px}
+.g-head h2{font-size:clamp(1.8rem,4vw,2.6rem);font-weight:800;line-height:1;letter-spacing:-.02em}
+.g-head p{color:var(--muted);max-width:720px}
+.guide.pb{--c:var(--violet);--s:#ede5ff}
+.guide.ab{--c:var(--uni);--s:var(--uni-soft)}
+.g-sub{font:800 1.25rem "Bricolage Grotesque",system-ui,sans-serif;margin:30px 0 12px;display:flex;align-items:center;gap:10px}
+.g-sub::after{content:"";flex:1;height:2px;background:repeating-linear-gradient(90deg,#ddd2c0 0 6px,transparent 6px 12px)}
+/* frise des parcours */
+.paths{background:#fff;border:2px solid var(--ink);border-radius:var(--radius);padding:18px 18px 10px;box-shadow:6px 6px 0 var(--c);overflow-x:auto}
+.paths-grid{min-width:680px;display:grid;grid-template-columns:170px repeat(5,1fr);row-gap:8px;align-items:center}
+.paths-grid .yr{font:800 .74rem "DM Sans",system-ui,sans-serif;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);text-align:center;padding-bottom:6px;border-bottom:2px solid #efe6d6}
+.paths-grid .lab{font-weight:700;font-size:.9rem;display:flex;align-items:center;gap:8px;padding-right:8px}
+.paths-grid .lab .i{color:var(--pc)}
+.bar-p{height:30px;border-radius:99px;background:var(--pc);color:#fff;font:700 .76rem "DM Sans",system-ui,sans-serif;display:flex;align-items:center;padding:0 12px;white-space:nowrap;overflow:hidden;transform-origin:left;animation:grow .7s cubic-bezier(.2,.9,.3,1) both;cursor:pointer;border:0;text-align:left}
+.bar-p.lt{background:transparent;color:var(--pc);border:2px dashed var(--pc)}
+.bar-p:hover{filter:brightness(1.08)}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.paths-note{font-size:.8rem;color:var(--muted);margin-top:10px}
+.swipe{display:none;font-weight:700}
+@media (max-width:760px){.swipe{display:block}}
+/* fiches filières */
+.fl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:16px}
+.fl{background:#fff;border:2px solid var(--ink);border-radius:var(--radius);padding:20px;display:flex;flex-direction:column;gap:10px;box-shadow:5px 5px 0 var(--pc);scroll-margin-top:30px;transition:transform .2s}
+.fl.flash{animation:flash2 1.6s ease}
+@keyframes flash2{0%,60%{box-shadow:0 0 0 6px var(--sun),5px 5px 0 var(--pc)}100%{box-shadow:5px 5px 0 var(--pc)}}
+.fl .fl-top{display:flex;gap:12px;align-items:center}
+.fl .fl-ic{flex:none;width:44px;height:44px;border-radius:13px;display:grid;place-items:center;background:var(--ps);color:var(--pc)}
+.fl .fl-ic .i{width:24px;height:24px}
+.fl h3{font-size:1.25rem;font-weight:800;line-height:1.1}
+.fl h3 small{display:block;font:600 .8rem "DM Sans",system-ui,sans-serif;color:var(--muted);margin-top:3px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.facts div{background:var(--ps);border-radius:12px;padding:7px 9px;font-size:.78rem;line-height:1.25}
+.facts b{display:block;font:800 .95rem "Bricolage Grotesque",system-ui,sans-serif;color:var(--pc)}
+.fl p{font-size:.9rem}
+.fl ul{list-style:none;display:flex;flex-direction:column;gap:5px;font-size:.86rem}
+.fl ul li{padding-left:16px;position:relative}
+.fl ul li::before{content:"";position:absolute;left:2px;top:.55em;width:7px;height:7px;border-radius:50%;background:var(--pc)}
+.fl .fl-acts{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px;padding-top:4px}
+.fl .fl-acts a,.fl .fl-acts button{display:inline-flex;align-items:center;gap:6px;font:700 .8rem "DM Sans",system-ui,sans-serif;padding:7px 12px;border-radius:99px;border:2px solid var(--ink);background:#fff;color:var(--ink);text-decoration:none;cursor:pointer}
+.fl .fl-acts a:hover,.fl .fl-acts button:hover{background:var(--ink);color:#fff}
+.p-bts{--pc:#e8590c;--ps:#ffe8d9}.p-but{--pc:var(--autre);--ps:var(--autre-soft)}.p-dnm{--pc:var(--art);--ps:var(--art-soft)}
+.p-lic{--pc:var(--uni);--ps:var(--uni-soft)}.p-esa{--pc:var(--violet);--ps:#ede5ff}.p-arc{--pc:#0e7490;--ps:#d5f1f6}
+.p-prep{--pc:#a16207;--ps:#fdf0c8}.p-priv{--pc:#57534e;--ps:#ece8e3}
+/* calendrier parcoursup */
+.ps-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;counter-reset:ps}
+.ps{background:#fff;border:2px solid var(--ink);border-radius:18px;padding:14px 16px;position:relative}
+.ps .d{font:800 1.15rem/1.1 "Bricolage Grotesque",system-ui,sans-serif;color:var(--c)}
+.ps .t{font-size:.86rem;margin-top:4px}
+.ps.now{background:var(--ink);color:#fff}.ps.now .d{color:var(--sun)}
+.ps.done{opacity:.5}
+.ps-note{font-size:.84rem;color:var(--muted);margin-top:10px}
+/* étranger */
+.cn-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+.cn{background:#fff;border:2px solid var(--ink);border-radius:var(--radius);padding:20px;display:flex;flex-direction:column;gap:10px;box-shadow:6px 6px 0 var(--cc)}
+.cn-top{display:flex;align-items:center;gap:12px}
+.cn-code{flex:none;width:48px;height:48px;border-radius:14px;background:var(--cc);color:#fff;display:grid;place-items:center;font:800 1.05rem "Bricolage Grotesque",system-ui,sans-serif}
+.cn h3{font-size:1.3rem;font-weight:800;line-height:1.1}
+.cn h3 small{display:block;font:600 .8rem "DM Sans",system-ui,sans-serif;color:var(--muted);margin-top:3px}
+.cn dl{display:grid;grid-template-columns:96px 1fr;gap:6px 12px;font-size:.86rem}
+.cn dt{font-weight:800;color:var(--cc);font-size:.76rem;text-transform:uppercase;letter-spacing:.06em;padding-top:2px}
+.cn .warn{font-size:.84rem;background:#fff6db;border-left:4px solid var(--sun);padding:8px 12px;border-radius:0 12px 12px 0}
+.cn .schools{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:4px}
+.cn .schools a{font:700 .78rem "DM Sans",system-ui,sans-serif;padding:6px 11px;border-radius:99px;border:2px solid var(--ink);text-decoration:none;color:var(--ink)}
+.cn .schools a:hover{background:var(--ink);color:#fff}
+.c-be{--cc:#d62828}.c-ch{--cc:#c1121f;--cc:#9d0208}.c-qc{--cc:#1d4ed8}
+.era{margin-top:22px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px}
+.era-box{background:#fff;border:2px solid var(--ink);border-radius:var(--radius);padding:20px}
+.era-box h3{font-size:1.3rem;font-weight:800;margin-bottom:10px}
+.era-box ol{list-style:none;counter-reset:e;display:flex;flex-direction:column;gap:9px}
+.era-box ol li{counter-increment:e;display:grid;grid-template-columns:28px 1fr;gap:10px;font-size:.9rem}
+.era-box ol li::before{content:counter(e);width:26px;height:26px;border-radius:50%;background:var(--uni-soft);color:var(--uni);display:grid;place-items:center;font:800 .8rem "DM Sans",system-ui,sans-serif}
+.money{display:flex;flex-direction:column;gap:10px}
+.mo{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:center;background:var(--uni-soft);border-radius:16px;padding:12px 16px}
+.mo .amt{grid-row:span 2;font:800 1.35rem/1 "Bricolage Grotesque",system-ui,sans-serif;color:var(--uni);text-align:right;min-width:110px}
+.mo .amt small{display:block;font:700 .7rem "DM Sans",system-ui,sans-serif;color:var(--muted)}
+.mo b{font-size:.95rem}
+.mo span{font-size:.82rem;color:var(--muted)}
+.g-src{font-size:.78rem;color:var(--muted);margin-top:16px}
+.g-src a{color:var(--muted)}
+@media (max-width:760px){.era{grid-template-columns:1fr}.facts{grid-template-columns:1fr 1fr}.cn dl{grid-template-columns:1fr}.g-head{grid-template-columns:1fr}.g-head .num{grid-row:auto}}
+@media print{.topnav,.guide{display:none}}
 @media print{.bar,.totop,.hero .blob,.hero .shape{display:none}.card{opacity:1;transform:none;break-inside:avoid}}
 </style>
 </head>
@@ -309,6 +400,10 @@ a.tag:hover{background:rgba(255,255,255,.35)}
  <symbol id="i-carte" viewBox="0 0 24 24"><path d="M3.5 6.5L9 4.5l6 2 5.5-2v13l-5.5 2-6-2-5.5 2z"/><path d="M9 4.5v13M15 6.5v13"/></symbol>
  <symbol id="i-etoile" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></symbol>
  <symbol id="i-agenda" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+ <symbol id="i-carrefour" viewBox="0 0 24 24"><path d="M12 21V3M12 6h6.5l2 2-2 2H12M12 12H5.5l-2 2 2 2H12"/></symbol>
+ <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.5 3.8 5.3 3.8 8.5s-1.2 6-3.8 8.5c-2.6-2.5-3.8-5.3-3.8-8.5s1.2-6 3.8-8.5z"/></symbol>
+ <symbol id="i-porte" viewBox="0 0 24 24"><path d="M5 21V4.5L15 3v18M15 5h4v16M3 21h18"/><path d="M11.5 12.5v1"/></symbol>
+ <symbol id="i-cle" viewBox="0 0 24 24"><path d="M7 14l10-10M14.5 6.5l2 2M12 9l2 2"/><path d="M6.5 13.5l-2.3 2.3a1.5 1.5 0 0 0 0 2.1l1.9 1.9a1.5 1.5 0 0 0 2.1 0l2.3-2.3"/></symbol>
  <symbol id="i-boussole" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></symbol>
 </svg>
 <header class="hero">
@@ -317,6 +412,12 @@ a.tag:hover{background:rgba(255,255,255,.35)}
   <svg class="shape s2" viewBox="0 0 100 100"><rect x="15" y="15" width="70" height="70" rx="14" fill="none" stroke="#fff" stroke-width="10"/></svg>
   <div class="hero-inner">
     <a class="tag" href="https://www.esaat-roubaix.com/" target="_blank" rel="noopener" title="Site de l'ésaat">ESAAT · 1<sup>re</sup> STD2A · Orientation post-bac ↗</a>
+    <nav class="topnav" aria-label="Rubriques">
+      <a href="#out"><svg class="i"><use href="#i-porte"/></svg>Portes ouvertes</a>
+      <a href="#postbac"><svg class="i"><use href="#i-carrefour"/></svg>S'y retrouver avec le post-bac</a>
+      <a href="#etranger"><svg class="i"><use href="#i-globe"/></svg>Faire ses études à l'étranger</a>
+      <a href="#book"><svg class="i"><use href="#i-crayon"/></svg>Présenter son book</a>
+    </nav>
     <h1><span>Portes</span> <span>ouvertes</span> <span>2027 ✦</span></h1>
     <p class="lead">Écoles d'art, universités, BUT, prépa, architecture, métiers du spectacle : toutes les dates pour aller voir sur place, rencontrer les étudiants et montrer son book.</p>
     <div class="esaat" id="esaat">
@@ -329,6 +430,7 @@ a.tag:hover{background:rgba(255,255,255,.35)}
   <svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none"><path d="M0,30 C240,70 480,0 720,25 C960,50 1200,5 1440,30 L1440,60 L0,60 Z" fill="#fffaf2"/></svg>
 </header>
 
+<div class="jpo-zone">
 <nav class="bar">
   <div class="bar-inner">
     <div class="chips" id="cats">
@@ -370,7 +472,123 @@ a.tag:hover{background:rgba(255,255,255,.35)}
     <div class="tip"><h4>Spectacle : pas de DN MADE dans la région</h4><p>Aucun DN MADE mention Spectacle (costume, décor, régie lumière ou son) n'existe en Hauts-de-France : il faut viser Paris, Lyon, Nancy, Besançon, Marseille… Les grandes écoles (ENSATT, TNS) se tentent souvent après un premier diplôme. <a href="https://www.onisep.fr/ressources/univers-formation/formations/post-bac/dn-made-mention-spectacle" target="_blank" rel="noopener">Liste complète ONISEP ↗</a></p></div>
   </div>
 </main>
+</div>
 
+<section class="guide pb" id="postbac">
+  <div class="g-head"><div class="num"><svg class="i"><use href="#i-carrefour"/></svg></div>
+    <h2>S'y retrouver avec le post-bac</h2>
+    <p>BTS, BUT, DN MADE, licence, écoles d'art, architecture, prépa… Voici les grandes voies ouvertes après un bac STD2A, leur durée et où elles mènent. Clique sur une barre pour lire la fiche.</p></div>
+
+  <div class="paths"><div class="paths-grid" id="paths"></div>
+    <p class="paths-note swipe">← Fais glisser le tableau pour voir jusqu'à bac+5 →</p>
+    <p class="paths-note">Trait plein : la formation elle-même · pointillés : la poursuite d'études la plus fréquente. Le DSAA (bac+5) se prépare notamment à l'ésaat.</p></div>
+
+  <div class="g-sub">Calendrier Parcoursup 2027</div>
+  <div class="ps-steps" id="ps-steps"></div>
+  <p class="ps-note">Les vœux se font sur Parcoursup pour presque toutes les formations publiques. Attention : beaucoup d'écoles d'art organisent en plus leur propre concours, avec leurs propres dates (voir chaque fiche des portes ouvertes). Les écoles belges, suisses et québécoises ne passent pas par Parcoursup.</p>
+
+  <div class="g-sub">Les filières en détail</div>
+  <div class="fl-grid">
+    <article class="fl p-bts" id="fl-bts"><div class="fl-top"><span class="fl-ic"><svg class="i"><use href="#i-cle"/></svg></span><h3>BTS<small>Brevet de technicien supérieur</small></h3></div>
+      <div class="facts"><div><b>2 ans</b>bac+2</div><div><b>Lycée</b>public ou privé</div><div><b>Dossier</b>sur Parcoursup</div></div>
+      <p>Une formation courte et très professionnelle, avec des stages, pour entrer vite dans le métier.</p>
+      <ul><li>Pour les STD2A : étude et réalisation d'agencement (aménagement d'espaces intérieurs), études de réalisation d'un projet de communication (graphisme et imprimé), métiers de la mode – vêtements, métiers de l'audiovisuel.</li><li>Après : emploi, licence professionnelle, parfois une 2e année de BUT ou de DN MADE.</li></ul>
+      <div class="fl-acts"><a href="https://www.onisep.fr/ressources/univers-formation/formations/post-bac/bts-etude-et-realisation-d-agencement" target="_blank" rel="noopener">Exemple : BTS agencement ↗</a></div></article>
+
+    <article class="fl p-but" id="fl-but"><div class="fl-top"><span class="fl-ic"><svg class="i"><use href="#i-ecran"/></svg></span><h3>BUT<small>Bachelor universitaire de technologie</small></h3></div>
+      <div class="facts"><div><b>3 ans</b>bac+3, grade licence</div><div><b>IUT</b>à l'université</div><div><b>Dossier</b>sur Parcoursup</div></div>
+      <p>Un diplôme national qui mêle cours, projets et stages en entreprise, souvent possible en alternance.</p>
+      <ul><li>Pour les STD2A : métiers du multimédia et de l'internet (MMI), information-communication, packaging, emballage et conditionnement (accessible en STD2A selon les IUT, avec un bon niveau scientifique).</li><li>Après : emploi, master, école spécialisée.</li></ul>
+      <div class="fl-acts"><button data-jump="autre">Voir les portes ouvertes</button></div></article>
+
+    <article class="fl p-dnm" id="fl-dnm"><div class="fl-top"><span class="fl-ic"><svg class="i"><use href="#i-art"/></svg></span><h3>DN MADE<small>Diplôme national des métiers d'art et du design</small></h3></div>
+      <div class="facts"><div><b>3 ans</b>bac+3, grade licence</div><div><b>Lycée</b>ou école d'art</div><div><b>Book</b>déposé sur Parcoursup</div></div>
+      <p>La suite la plus directe du bac STD2A : pratique d'atelier, projets, culture du design. Une quinzaine de mentions (objet, espace, graphisme, mode, textile, spectacle, animation…).</p>
+      <ul><li>Très demandé : le dossier et le book comptent beaucoup.</li><li>Dans les lycées publics, la formation est gratuite.</li><li>Après : DSAA (bac+5), master, école supérieure d'art (DNSEP).</li></ul>
+      <div class="fl-acts"><a href="https://www.esaat-roubaix.com/" target="_blank" rel="noopener">DN MADE à l'ésaat ↗</a><button data-jump="spec">DN MADE spectacle</button></div></article>
+
+    <article class="fl p-lic" id="fl-lic"><div class="fl-top"><span class="fl-ic"><svg class="i"><use href="#i-livre"/></svg></span><h3>Licence<small>À l'université</small></h3></div>
+      <div class="facts"><div><b>3 ans</b>bac+3</div><div><b>Université</b>frais nationaux</div><div><b>Dossier</b>sur Parcoursup</div></div>
+      <p>Plus théorique et réflexive : il faut aimer lire, écrire, analyser. Les parcours design sont sélectifs, les arts plastiques plus ouverts.</p>
+      <ul><li>Mentions utiles : arts (arts plastiques, design, arts numériques), histoire de l'art, information-communication.</li><li>Droits d'inscription nationaux, gratuits pour les boursiers.</li><li>Après : master (bac+5), concours de l'enseignement, métiers de la culture.</li></ul>
+      <div class="fl-acts"><button data-jump="uni">Voir les portes ouvertes</button></div></article>
+
+    <article class="fl p-esa" id="fl-esa"><div class="fl-top"><span class="fl-ic"><svg class="i"><use href="#i-art"/></svg></span><h3>Écoles supérieures d'art<small>Publiques, ministère de la Culture</small></h3></div>
+      <div class="facts"><div><b>3 ou 5 ans</b>DNA, puis DNSEP</div><div><b>École</b>publique</div><div><b>Concours</b>propre à l'école</div></div>
+      <p>Une démarche artistique personnelle, plus libre et expérimentale. Options art, design ou communication selon les écoles.</p>
+      <ul><li>Le DNA vaut grade de licence, le DNSEP grade de master.</li><li>Grandes écoles nationales (Arts Décoratifs, ENSCI, Beaux-Arts de Paris) : 5 ans, concours très sélectif.</li><li>Frais d'inscription modérés, réduits pour les boursiers.</li></ul>
+      <div class="fl-acts"><button data-jump="art">Voir les portes ouvertes</button></div></article>
+
+    <article class="fl p-arc" id="fl-arc"><div class="fl-top"><span class="fl-ic"><svg class="i"><use href="#i-equerre"/></svg></span><h3>Architecture<small>Écoles nationales supérieures d'architecture</small></h3></div>
+      <div class="facts"><div><b>3 + 2 ans</b>licence, puis master</div><div><b>ENSA</b>publique</div><div><b>Dossier</b>et entretien</div></div>
+      <p>Le profil STD2A est apprécié (dessin, maquette, sens de l'espace), mais il faut aussi un bon dossier en matières générales.</p>
+      <ul><li>Diplôme d'études en architecture (bac+3), puis diplôme d'État d'architecte (bac+5).</li><li>Dans la région : l'ENSAP Lille.</li></ul>
+      <div class="fl-acts"><button data-jump="autre">Voir les portes ouvertes</button></div></article>
+
+    <article class="fl p-prep" id="fl-prep"><div class="fl-top"><span class="fl-ic"><svg class="i"><use href="#i-crayon"/></svg></span><h3>Prépas artistiques<small>CPES-CAAP et classes préparatoires</small></h3></div>
+      <div class="facts"><div><b>1 an</b>préparation</div><div><b>Lycée</b>ou école</div><div><b>Book</b>et dossier</div></div>
+      <p>Une année pour muscler son book et préparer les concours des écoles d'art, d'architecture ou étrangères.</p>
+      <ul><li>Les CPES-CAAP sont publiques et gratuites (Lycée Jean-Prouvé à Lomme dans la région).</li><li>Une année de prépa est souvent demandée pour entrer dans les écoles suisses.</li></ul>
+      <div class="fl-acts"><button data-jump="autre">Voir les portes ouvertes</button></div></article>
+
+    <article class="fl p-priv" id="fl-priv"><div class="fl-top"><span class="fl-ic"><svg class="i"><use href="#i-cle"/></svg></span><h3>Écoles privées<small>Bachelors et écoles de design</small></h3></div>
+      <div class="facts"><div><b>3 à 5 ans</b>selon l'école</div><div><b>Privé</b>payant</div><div><b>Entretien</b>souvent</div></div>
+      <p>Une option possible, mais souvent coûteuse (plusieurs milliers d'euros par an). À examiner avec attention.</p>
+      <ul><li>Vérifier si le diplôme est reconnu : diplôme visé par l'État ou titre inscrit au RNCP.</li><li>Comparer avec l'offre publique équivalente, souvent gratuite ou presque.</li><li>Se méfier des « bachelors » sans reconnaissance officielle.</li></ul>
+      <div class="fl-acts"><a href="https://www.francecompetences.fr/recherche-resultats/" target="_blank" rel="noopener">Vérifier sur France compétences ↗</a></div></article>
+  </div>
+  <p class="g-src">Sources : <a href="https://www.parcoursup.gouv.fr/" target="_blank" rel="noopener">Parcoursup</a> · <a href="https://www.onisep.fr/" target="_blank" rel="noopener">ONISEP</a> (fiches BTS, BUT, DN MADE, écoles d'art).</p>
+</section>
+<section class="guide ab" id="etranger">
+  <div class="g-head"><div class="num"><svg class="i"><use href="#i-globe"/></svg></div>
+    <h2>Faire ses études à l'étranger</h2>
+    <p>Deux façons de partir : faire tout son cursus dans un pays francophone (Belgique, Suisse, Québec), ou partir un semestre ou un stage pendant ses études françaises avec Erasmus+.</p></div>
+
+  <div class="g-sub">Étudier dans un pays francophone</div>
+  <div class="cn-grid">
+    <article class="cn c-be"><div class="cn-top"><span class="cn-code">BE</span><h3>Belgique francophone<small>Bruxelles, Tournai, Liège, Mons… · Tournai est à environ 25 km de Roubaix</small></h3></div>
+      <dl>
+        <dt>Écoles</dt><dd>Écoles supérieures des arts (ESA) : bachelier en 3 ans, puis master. Arts appliqués, design, graphisme, illustration, animation…</dd>
+        <dt>Admission</dt><dd>Pas de Parcoursup : épreuve d'admission propre à chaque école, en général fin août ou début septembre, après une demande d'équivalence du bac.</dd>
+        <dt>Coût</dt><dd>Minerval (droits d'inscription) de 1 194 € par an au maximum en 2026-2027 pour un étudiant européen, moins selon les revenus.</dd>
+      </dl>
+      <p class="warn">Les résultats tombent après ceux de Parcoursup : garde des vœux en France en parallèle, et ne refuse pas une place trop vite.</p>
+      <div class="schools"><a href="https://stluc-sup-tournai.be/" target="_blank" rel="noopener">ESA Saint-Luc Tournai ↗</a><a href="https://www.lacambre.be/" target="_blank" rel="noopener">La Cambre ↗</a><a href="https://www.stluc-bruxelles-esa.be/" target="_blank" rel="noopener">ESA Saint-Luc Bruxelles ↗</a><a href="https://www.erg.be/" target="_blank" rel="noopener">ERG ↗</a><a href="https://mesetudes.be/" target="_blank" rel="noopener">Portail mesetudes.be ↗</a></div></article>
+
+    <article class="cn c-ch"><div class="cn-top"><span class="cn-code">CH</span><h3>Suisse romande<small>Genève, Lausanne, Valais</small></h3></div>
+      <dl>
+        <dt>Écoles</dt><dd>Hautes écoles d'art et de design : bachelor en 3 ans, très réputées en design, communication visuelle, mode.</dd>
+        <dt>Admission</dt><dd>Concours sur portfolio, épreuve et entretien, au printemps. À l'ECAL : inscription jusqu'au 10 mars 2027, épreuves en avril.</dd>
+        <dt>Coût</dt><dd>À la HEAD – Genève : 1 125 CHF par semestre pour les étudiants étrangers. À l'ECAL, les frais varient beaucoup selon le domicile. La vie sur place est très chère.</dd>
+      </dl>
+      <p class="warn">Avec un bac français, une année de préparation à plein temps (prépa artistique, année propédeutique) est souvent exigée avant le bachelor.</p>
+      <div class="schools"><a href="https://www.hesge.ch/head/" target="_blank" rel="noopener">HEAD – Genève ↗</a><a href="https://ecal.ch/" target="_blank" rel="noopener">ECAL Lausanne ↗</a><a href="https://www.edhea.ch/" target="_blank" rel="noopener">EDHEA Valais ↗</a><a href="https://www.orientation.ch/" target="_blank" rel="noopener">Portail orientation.ch ↗</a></div></article>
+
+    <article class="cn c-qc"><div class="cn-top"><span class="cn-code">QC</span><h3>Québec<small>Montréal, Québec</small></h3></div>
+      <dl>
+        <dt>Écoles</dt><dd>Universités francophones : baccalauréat en 3 ans (équivalent d'une licence), par exemple en design graphique, design de l'environnement, design industriel.</dd>
+        <dt>Admission</dt><dd>Dossier envoyé directement à l'université, souvent avec portfolio. Dates limites pour la rentrée de septembre 2027 : 1er février ou 1er mars selon l'université et le programme.</dd>
+        <dt>Coût</dt><dd>Grâce à l'entente France-Québec, environ 9 700 dollars canadiens par an au baccalauréat, au lieu du tarif international (bien plus élevé).</dd>
+      </dl>
+      <p class="warn">Il faut aussi un certificat d'acceptation du Québec (CAQ) et un permis d'études : comptez plusieurs mois de démarches.</p>
+      <div class="schools"><a href="https://etudier.uqam.ca/" target="_blank" rel="noopener">UQAM ↗</a><a href="https://www.ulaval.ca/" target="_blank" rel="noopener">Université Laval ↗</a><a href="https://www.umontreal.ca/" target="_blank" rel="noopener">Université de Montréal ↗</a></div></article>
+  </div>
+
+  <div class="era">
+    <div class="era-box"><h3>Partir avec Erasmus+ pendant ses études</h3><ol>
+      <li><span><b>On part depuis sa formation française :</b> DN MADE, BTS, BUT, licence ou école d'art, si l'établissement a des partenaires à l'étranger. Pense à le demander aux portes ouvertes !</span></li>
+      <li><span><b>Un semestre ou une année d'études</b> dans une école partenaire en Europe, ou <b>un stage</b> à l'étranger. En général à partir de la 2e année.</span></li>
+      <li><span><b>Pas de frais d'inscription à l'étranger :</b> on reste inscrit et on paie dans son établissement français. Les cours suivis sont reconnus dans le diplôme.</span></li>
+      <li><span><b>Candidater tôt :</b> le dossier se monte souvent près d'un an avant le départ, auprès du service des relations internationales.</span></li>
+    </ol></div>
+    <div class="money">
+      <div class="mo"><div class="amt">292–606 €<small>par mois</small></div><b>Bourse Erasmus+ (études)</b><span>Vers la Belgique, l'Allemagne, l'Italie… Le montant exact dépend de l'établissement. +150 €/mois pour un stage.</span></div>
+      <div class="mo"><div class="amt">400 €<small>par mois</small></div><b>Aide à la mobilité internationale</b><span>Pour les boursiers sur critères sociaux, cumulable avec Erasmus+.</span></div>
+      <div class="mo"><div class="amt">77,40 €<small>par semaine</small></div><b>Bourse Mermoz (Région Hauts-de-France)</b><span>Pour les étudiants inscrits dans la région, BTS compris, sous condition de revenus, une fois dans le cursus.</span></div>
+    </div>
+  </div>
+  <p class="g-src">Sources : <a href="https://allocations-etudes.cfwb.be/conditions-et-montant/enseignement-superieur/minerval" target="_blank" rel="noopener">Fédération Wallonie-Bruxelles (minerval)</a> · <a href="https://www.hesge.ch/head/node/58" target="_blank" rel="noopener">HEAD – Genève (taxes)</a> · <a href="https://ecal.ch/admissions/bachelor/calendrier/" target="_blank" rel="noopener">ECAL (calendrier)</a> · <a href="https://etudier.uqam.ca/quelles-sont-les-dates-limites-pour-depot-demandes-dadmission" target="_blank" rel="noopener">UQAM (dates limites)</a> · <a href="https://www.mes-allocs.fr/guides/aides-region/aide-hdf/bourse-mermoz/" target="_blank" rel="noopener">Bourse Mermoz</a> · montants Erasmus+ selon le guide du programme 2026. Tous les montants sont à vérifier pour l'année de départ.</p>
+</section>
 <section class="book" id="book">
   <div class="book-head">
     <div><h2>Présenter son book</h2><p>Le book (ou portfolio) est la pièce maîtresse de presque toutes les candidatures : DN MADE, écoles d'art, prépas. Voici l'essentiel, de la sélection des travaux jusqu'à l'oral.</p></div>
@@ -898,6 +1116,56 @@ function legend(list){
 document.getElementById("book-print").addEventListener("click",()=>{
   document.body.classList.add("print-book"); window.print();
   setTimeout(()=>document.body.classList.remove("print-book"),500);
+});
+
+
+/* ---------- Frise des parcours ---------- */
+(function(){
+  const P = [
+    {k:"bts",lab:"BTS",ic:"cle",c:"#e8590c",bars:[[0,2,"BTS · 2 ans"],[2,3,"Licence pro",1]]},
+    {k:"but",lab:"BUT",ic:"ecran",c:"var(--autre)",bars:[[0,3,"BUT · grade licence"],[3,5,"Master",1]]},
+    {k:"dnm",lab:"DN MADE",ic:"art",c:"var(--art)",bars:[[0,3,"DN MADE · grade licence"],[3,5,"DSAA, master",1]]},
+    {k:"lic",lab:"Licence",ic:"livre",c:"var(--uni)",bars:[[0,3,"Licence"],[3,5,"Master",1]]},
+    {k:"esa",lab:"École d'art",ic:"art",c:"var(--violet)",bars:[[0,3,"DNA"],[3,5,"DNSEP · grade master"]]},
+    {k:"arc",lab:"Architecture",ic:"equerre",c:"#0e7490",bars:[[0,3,"Licence (DEEA)"],[3,5,"Architecte (DEA)"]]},
+    {k:"prep",lab:"Prépa",ic:"crayon",c:"#a16207",bars:[[0,1,"Prépa"],[1,5,"École d'art, archi, étranger",1]]}
+  ];
+  const yrs=["Bac+1","Bac+2","Bac+3","Bac+4","Bac+5"];
+  let h=`<div></div>${yrs.map(y=>`<div class="yr">${y}</div>`).join("")}`;
+  P.forEach((p,i)=>{
+    h+=`<div class="lab" style="--pc:${p.c}"><svg class="i" aria-hidden="true"><use href="#i-${p.ic}"/></svg>${p.lab}</div>`;
+    let cur=0, cells="";
+    p.bars.forEach(([a,b,t,lt],j)=>{ if(a>cur) cells+=`<div style="grid-column:span ${a-cur}"></div>`;
+      cells+=`<button class="bar-p ${lt?"lt":""}" data-fl="${p.k}" style="--pc:${p.c};grid-column:span ${b-a};animation-delay:${.1+i*.07+j*.15}s;margin:0 3px">${t}</button>`; cur=b; });
+    if(cur<5) cells+=`<div style="grid-column:span ${5-cur}"></div>`;
+    h+=`<div style="grid-column:span 5;display:grid;grid-template-columns:repeat(5,1fr)">${cells}</div>`;
+  });
+  document.getElementById("paths").innerHTML=h;
+})();
+
+/* ---------- Calendrier Parcoursup 2027 (se met à jour seul) ---------- */
+(function(){
+  const S=[["2026-12-17","2026-12-17","17 déc. 2026","Ouverture du catalogue des formations"],
+           ["2027-01-18","2027-03-11","18 janv. → 11 mars","Inscription et saisie des vœux (10 maximum, plus 10 en apprentissage)"],
+           ["2027-03-12","2027-04-01","Jusqu'au 1er avril","Dossier complet et confirmation de chaque vœu (book pour les DN MADE)"],
+           ["2027-06-01","2027-07-10","À partir du 1er juin","Premières réponses des formations"],
+           ["2027-06-10","2027-09-09","10 juin → 9 sept.","Phase complémentaire pour les formations qui ont encore des places"]];
+  let nowSet=false;
+  document.getElementById("ps-steps").innerHTML=S.map(([a,b,d,t])=>{
+    let cls=""; if(days(b)<0) cls="done"; else if(!nowSet){ cls="now"; nowSet=true; }
+    return `<div class="ps ${cls}"><div class="d">${d}</div><div class="t">${t}</div>${cls==="now"?'<div class="t" style="margin-top:6px;font-weight:700">Prochaine étape</div>':""}</div>`;
+  }).join("");
+})();
+
+/* ---------- Liens entre rubriques ---------- */
+document.addEventListener("click",e=>{
+  const b=e.target.closest(".bar-p");
+  if(b){ const el=document.getElementById("fl-"+b.dataset.fl); if(el){ el.scrollIntoView({behavior:"smooth",block:"center"}); el.classList.add("flash"); setTimeout(()=>el.classList.remove("flash"),1700);} return; }
+  const j=e.target.closest("[data-jump]");
+  if(j){ state.cat=j.dataset.jump; state.view="cards";
+    document.querySelectorAll("#cats .chip").forEach(x=>x.classList.toggle("on",x.dataset.cat===state.cat));
+    document.querySelectorAll(".views button").forEach(x=>x.classList.toggle("on",x.dataset.view==="cards"));
+    render(); const o=document.getElementById("out"), bh=document.querySelector(".bar").offsetHeight; window.scrollTo({top:o.getBoundingClientRect().top+scrollY-bh-10,behavior:"smooth"}); }
 });
 
 /* Événements */
